@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đảo tiếng Anh của Cam Cam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, playful, encouraging: a 7-year-old's daily adventure; Vietnamese for guidance, English to hear and say.
+IDEA: an island treasure map: six stepping-stone islands lead to the day's sticker.
+PICTURE: the sea map with sandy station islands on a dotted path and a gift at the end.
+COLOUR and TYPE: sunshine yellow band, ocean blue sea, coral for actions; Baloo 2 for UI, Andika (made for early readers) for English.
+LAYOUT: one column up to 640px; top bar, map, stats; activities show one task per screen with huge tap targets.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#eaf6ff,#0b1726);--ink:light-dark(#13294b,#eaf2ff);--card:light-dark(#fff,#15263d);--sun:#ffcf3f;--sea:light-dark(#2b9be0,#0f4e7a);--sand:#ffe39a;--coral:#ff5a5f;--ok:#17964f;--no:#d9412f;--mut:light-dark(#4b6283,#a9bad3);--line:light-dark(#cfe3f5,#284769);--soft:light-dark(#dff0ff,#1e3a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Baloo 2',system-ui,sans-serif;overflow-x:clip}
+.en,.word,.ow,.ln,.heard,.tile,.slot{font-family:Andika,'Baloo 2',sans-serif}
+#app{max-width:640px;margin:0 auto;padding:0 14px 40px}
+.top{background:var(--sun);color:#13294b;margin:0 -14px 16px;padding:14px max(16px,3vw);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font:800 clamp(24px,6vw,34px)/1.05 'Baloo 2';margin:0;flex:1 1 220px;text-wrap:balance}
+.top p{margin:2px 0 0;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.top .chip{background:#fff;color:#13294b}
+.unit{font-size:18px;margin:0 0 10px}
+.map{position:relative;aspect-ratio:100/140;max-width:520px;margin:0 auto;border-radius:30px;overflow:hidden;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.25),transparent 40%),repeating-radial-gradient(circle at 80% 90%,transparent 0 22px,rgba(255,255,255,.08) 22px 26px),var(--sea);box-shadow:0 10px 30px rgba(10,40,80,.25)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.stone{position:absolute;transform:translate(-50%,-50%);width:min(36%,160px);aspect-ratio:1.3;border-radius:50%/46%;border:0;cursor:pointer;background:radial-gradient(circle at 40% 30%,#fff8dc,var(--sand) 55%,#e2b754);box-shadow:0 8px 0 #c08f2f,0 16px 22px rgba(0,0,0,.25);display:grid;place-items:center;align-content:center;color:#13294b;font-family:'Baloo 2';padding:4px}
+.stone .si{font-size:clamp(28px,8vw,42px);line-height:1}
+.stone .sn{font-weight:800;font-size:clamp(13px,3.3vw,16px);line-height:1.1}
+.stone.next{animation:bob 1.6s ease-in-out infinite;outline:4px solid var(--coral);outline-offset:3px}
+.stone.done{background:radial-gradient(circle at 40% 30%,#f2fff6,#bdeccd 55%,#7cc897);box-shadow:0 8px 0 #4c9a68,0 16px 22px rgba(0,0,0,.25)}
+.ck{position:absolute;top:-4px;right:6px;background:var(--coral);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:18px}
+.gift{position:absolute;left:50%;top:91%;transform:translate(-50%,-50%);font-size:clamp(34px,9vw,50px);filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+.deco{position:absolute;font-size:clamp(22px,6vw,32px);opacity:.9}
+@keyframes bob{50%{transform:translate(-50%,-58%)}}
+@keyframes pop{40%{transform:scale(1.08)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(217,65,47,.2)}}
+@keyframes fly{to{transform:translateY(-140px) scale(1.6);opacity:0}}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.btn{min-height:52px;border-radius:16px;border:0;padding:8px 18px;font:700 18px 'Baloo 2',sans-serif;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.go{background:var(--coral);color:#fff;box-shadow:0 4px 0 #b93a3e;width:100%;font-size:20px;margin-top:14px}
+.spk{background:var(--soft)}
+.mic{background:var(--ok);color:#fff;box-shadow:0 4px 0 #0d6a37;font-size:20px;min-width:220px}
+.mic.on{background:var(--no);box-shadow:0 4px 0 #8f2519;animation:pulse 1s infinite}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{flex:1;margin:0;font:800 22px/1.1 'Baloo 2'}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .3s}
+.pr{font-weight:700;font-size:19px;text-align:center;margin:6px 0}
+.hint{color:var(--mut);font-size:15px;text-align:center;margin:6px 0}
+.word{font-weight:700;font-size:clamp(40px,11vw,64px);line-height:1.15;text-align:center;margin:8px 0;overflow-wrap:anywhere}
+.word.sent{font-size:clamp(26px,6.8vw,38px)}
+.tw{cursor:pointer;border-radius:8px;padding:0 2px}
+.tw:hover{background:light-dark(#fff1b8,#3a3315)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.opts.txt{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{min-height:112px;border-radius:22px;background:var(--card);color:var(--ink);border:3px solid var(--line);cursor:pointer;display:grid;place-items:center;align-content:center;padding:8px;font:inherit}
+.opt .emo{font-size:clamp(48px,14vw,76px);line-height:1.1}
+.ow{font-weight:700;font-size:clamp(26px,8vw,42px)}
+.opt small{color:var(--mut);font-size:15px}
+.opt.right{border-color:var(--ok);background:light-dark(#dcf7e7,#12422a);animation:pop .4s}
+.opt.wrong{border-color:var(--no);animation:shake .4s;opacity:.5}
+.card{background:var(--card);border-radius:28px;padding:16px 18px;text-align:center}
+.xl{font-size:clamp(80px,24vw,128px);line-height:1.1}
+.vi{color:var(--mut);font-size:19px}
+.heard{font-weight:700;font-size:24px;text-align:center;margin:10px 0 4px;min-height:1.4em}
+.heard .ok{color:var(--ok)}.heard .no{color:var(--no);text-decoration:underline wavy}
+.fb{text-align:center;font-size:17px;min-height:1.5em}
+.g{color:var(--ok)}
+.slots{display:flex;gap:10px;justify-content:center;margin:18px 0}
+.slot{width:62px;height:74px;border-bottom:5px solid var(--ink);font-weight:700;font-size:46px;display:grid;place-items:center}
+.slot.f{color:var(--ok)}.slot.bad{color:var(--no);border-color:var(--no)}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{width:68px;height:68px;border-radius:18px;font-weight:700;font-size:38px;background:var(--sand);color:#13294b;border:0;box-shadow:0 5px 0 #c08f2f;cursor:pointer}
+.tile.shake{animation:shake .4s}
+.story{background:var(--card);border-radius:24px;padding:14px 18px}
+.story h3{margin:0;text-align:center;font:800 24px 'Baloo 2'}
+.ln{font-size:clamp(22px,5.6vw,30px);line-height:1.5;margin:6px 0;padding:2px 8px;border-radius:12px;transition:background .2s}
+.ln.hl{background:var(--sun);color:#13294b}
+.ctr{text-align:center}
+.dsw{display:flex;gap:8px;margin:0 0 12px}.dsw .btn{margin:0}.dsw .go{flex:1;width:auto;font-size:19px}.dsw #dPrev,.dsw #dNext{width:56px;font-size:22px;padding:0}
+.popc{max-height:88vh;overflow-y:auto}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin:12px 0}
+.dg{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:6px 2px;font:700 14px 'Baloo 2',sans-serif;cursor:pointer;display:grid;line-height:1.15;min-height:76px}
+.dg b{font-size:24px}.dg small{font-weight:500;font-size:11px;color:var(--mut)}.dg.ok{border-color:var(--ok)}.dg.now{border:3px solid var(--coral);background:light-dark(#fff1f1,#3a1c22)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.seg button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px;font:700 18px 'Baloo 2',sans-serif;cursor:pointer;display:grid;min-height:60px}.seg small{font-weight:500;font-size:13px;color:var(--mut)}.seg .on{border:3px solid var(--coral);background:light-dark(#fff1f1,#3a1c22)}
+.tbar{position:relative;height:30px;border-radius:15px;background:var(--line);overflow:hidden;margin:10px 0}.tbar i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--ok);transition:width .1s linear}.tbar i.low{background:var(--no)}.tbar span{position:relative;display:block;text-align:center;font:800 18px/30px 'Baloo 2',sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.typed span{display:inline-block;margin:0 2px}.typed .ph{color:var(--mut)}.cover{letter-spacing:.2em;color:var(--mut)}
+.beebtn{width:100%;margin-top:12px;background:#ffcf3f;color:#13294b;box-shadow:0 4px 0 #c79a1f;font-size:20px}
+.sndhelp{display:block;width:100%;margin-top:10px;background:none;border:2px dashed #9bb3d6;border-radius:14px;padding:10px;font:600 16px "Andika",sans-serif;color:#13294b;cursor:pointer}
+.def{font-size:18px;margin:6px 0;text-align:left}
+.typed{min-height:66px;margin:8px 0;padding:8px 14px;border:3px solid var(--line);border-radius:18px;background:var(--card);font:700 clamp(30px,9vw,46px)/1.3 Andika,sans-serif;letter-spacing:.12em;text-align:center;overflow-wrap:anywhere}
+.typed.good{border-color:var(--ok);color:var(--ok)}.typed.shake{animation:shake .4s}
+.kb{display:grid;gap:6px;margin-top:8px}.kb[hidden]{display:none}
+.kr{display:flex;gap:5px;justify-content:center}
+.key{flex:1 1 0;max-width:56px;height:52px;border:0;border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);font:700 22px Andika,sans-serif;cursor:pointer;padding:0}
+.key:active{transform:translateY(2px);box-shadow:none}.key.wide{max-width:none;flex:1 1 0;font-family:'Baloo 2',sans-serif;font-size:19px}.key.ok{background:var(--ok);color:#fff;box-shadow:0 3px 0 #0d6a37}
+.wrongw{color:var(--no);text-decoration:line-through;font:700 24px Andika,sans-serif}
+.rightw{font:700 30px Andika,sans-serif;color:var(--ok);letter-spacing:.08em}.rightw .miss{background:light-dark(#ffe1dc,#4a1f1a);color:var(--no);border-radius:4px}
+.beec h3 small{font-weight:500}
+.top h1 small{display:block;font:600 15px/1.3 'Baloo 2';margin-top:4px}
+.ins{display:block}.ins .en{font-size:20px;font-weight:700}.vi2{color:var(--mut);font-weight:500;font-size:16px}
+.insb{border:0;background:var(--soft);color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;vertical-align:middle}
+.stone .sv{font-size:clamp(11px,2.8vw,13px);font-weight:600;line-height:1.1;opacity:.8}
+.stone.lv2:not(.done){background:radial-gradient(circle at 40% 30%,#fff3f0,#ffc9b8 55%,#f0906f);box-shadow:0 8px 0 #c25f43,0 16px 22px rgba(0,0,0,.25)}
+.stone.lv3:not(.done){background:radial-gradient(circle at 40% 30%,#fbf3ff,#e2c8ff 55%,#b588e8);box-shadow:0 8px 0 #7f55b5,0 16px 22px rgba(0,0,0,.25)}
+.lvs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:0 0 12px}
+.lvc{border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700;color:#13294b}
+.lvc.lv1,.lvt.lv1,.lvup.lv1{background:var(--sand)}.lvc.lv2,.lvt.lv2,.lvup.lv2{background:#ffc9b8}.lvc.lv3,.lvt.lv3,.lvup.lv3{background:#e2c8ff}
+.lvc.full{outline:3px solid var(--ok)}.arr{color:var(--mut);font-weight:700}
+.lvt{display:inline-block;margin-left:6px;border-radius:999px;padding:0 10px;font-size:13px;color:#13294b;vertical-align:middle}
+.lvup{border-radius:16px;padding:10px;color:#13294b;font-size:18px}
+.vi.tr{font-size:16px;margin:2px 0 6px;text-align:center}.vi.tr.off{display:none}
+.lb .vi.tr{text-align:left;padding-left:8px;margin-top:-4px}
+.built{min-height:64px;margin:14px 0;padding:10px;border:3px dashed var(--line);border-radius:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font:700 clamp(22px,6vw,30px) Andika,sans-serif}
+.built .ph{color:var(--mut)}.built.okb{border:3px solid var(--ok);background:light-dark(#dcf7e7,#12422a)}
+.tile.wd{width:auto;min-width:68px;padding:0 14px;font-size:clamp(22px,6vw,30px)}
+.gapw{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--coral);color:var(--coral);text-align:center}.gapw.f{color:var(--ok);border-color:var(--ok)}
+.fly.combo{font-size:30px;font-weight:800;color:var(--coral);background:var(--card);padding:4px 14px;border-radius:999px}
+.fly{left:50%;top:40%;translate:-50% 0}
+.chk{display:flex;gap:10px;align-items:center;margin-top:10px;min-height:44px}.chk input{width:24px;height:24px}
+.chal{background:var(--card);border-radius:20px;padding:10px 12px;margin-bottom:12px}
+.chh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:16px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px;scroll-snap-type:x proximity}
+.dy{flex:none;width:58px;height:66px;border-radius:14px;display:grid;place-items:center;align-content:center;background:var(--bg);border:2px solid var(--line);font-size:12px;font-weight:700;color:var(--mut);scroll-snap-align:center;line-height:1.1}
+.dy b{font-size:24px;line-height:1.1}.dy.ok{background:light-dark(#dcf7e7,#12422a);border-color:var(--ok);color:var(--ok)}
+button.dy{cursor:pointer;font-family:inherit}.dy.nav{background:var(--soft);color:var(--ink)}
+.dy.now{border:3px solid var(--coral);color:var(--coral);background:light-dark(#fff1f1,#3a1c22)}
+.memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.mc{aspect-ratio:1;border:0;border-radius:18px;cursor:pointer;background:repeating-linear-gradient(45deg,var(--coral) 0 10px,#ff7b7f 10px 20px);box-shadow:0 5px 0 #b93a3e;display:grid;place-items:center;padding:4px;color:var(--ink);font:inherit;transition:transform .25s}
+.mc span{visibility:hidden}.mc .emo{font-size:clamp(30px,10vw,54px)}.mc .ow{font-size:clamp(17px,5vw,28px);overflow-wrap:anywhere;line-height:1.1}
+.mc.up{background:var(--card);box-shadow:0 5px 0 var(--line);transform:rotateY(180deg) scaleX(-1)}.mc.up span{visibility:visible}
+.mc.got{background:light-dark(#dcf7e7,#12422a);box-shadow:0 5px 0 var(--ok)}
+@media (max-width:420px){.memo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#pop{position:fixed;inset:0;background:rgba(8,22,42,.62);display:grid;place-items:center;padding:16px;z-index:9}
+#pop[hidden]{display:none}
+.popc{background:var(--card);border-radius:28px;padding:22px;max-width:420px;width:100%;text-align:center;animation:pop .5s}
+.popc h2{font:800 30px/1.1 'Baloo 2';margin:6px 0}
+.fly{position:fixed;font-size:44px;pointer-events:none;animation:fly 1s ease-out forwards;z-index:10}
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.alb div{background:var(--card);border-radius:20px;padding:10px;text-align:center;font-size:13px;color:var(--mut)}
+.alb b{display:block;font-size:54px;line-height:1.2}
+.sec{background:var(--card);border-radius:20px;padding:14px 16px;margin:12px 0}
+.sec h3{margin:0 0 8px;font:800 20px 'Baloo 2'}
+.sec ul{padding-left:20px;margin:0}.sec li{margin:4px 0}
+select,input[type=range]{font:inherit;font-size:16px;min-height:44px;width:100%;border-radius:12px;padding:6px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;min-height:44px;cursor:pointer}
+.hold{position:relative;overflow:hidden}
+.hold i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--coral)}
+.hold.ing i{width:100%;transition:width 1.5s linear}
+@media (max-width:420px){.opts.txt{grid-template-columns:minmax(0,1fr)}.opt{min-height:96px}.mic{min-width:0;width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top">
+  <h1>Cam Cam's English Island<small>Đảo tiếng Anh của Cam Cam</small></h1>
+  <span class="chip" id="hday">Day 1</span>
+  <span class="chip" id="hstar">⭐ 0</span>
+</header>
+
+<section id="home">
+  <div class="dsw"><button class="btn" id="dPrev" aria-label="Day trước">◀</button><button class="btn go" id="dPick">📅 Day 1 · Chọn Day</button><button class="btn" id="dNext" aria-label="Day sau">▶</button></div>
+  <div class="chal"><div class="chh"><b id="chT">🏆 Thử thách 30 ngày</b><span id="chN"></span></div><div class="days scroll" id="days"></div></div>
+  <p class="unit" id="hunit"></p>
+  <div class="lvs" id="lvs"></div>
+  <div class="map" id="map"></div>
+  <button class="btn beebtn" id="toBee">🐝 Spelling Bee · Luyện đánh vần 100 từ</button>
+  <button class="sndhelp" id="sndHelp">🔈 No sound? · Không nghe được tiếng? Bấm vào đây</button>
+  <button class="btn go" id="start">▶ Let's start! · Bắt đầu học</button>
+  <p class="hint" id="htip">Cam ơi, bấm vào hòn đảo đang nhảy để bắt đầu nhé!</p>
+  <div class="stats" id="hstats"></div>
+  <div class="row">
+    <button class="btn" id="toAlb">🏅 My stickers · Hình dán</button>
+    <button class="btn hold" id="toPar">For parents · Góc ba mẹ (giữ 2 giây)<i></i></button>
+  </div>
+  <p class="hint">Mỗi buổi đi từ dễ đến khó: Level 1 Chữ → Level 2 Câu → Level 3 Đoạn văn.</p>
+</section>
+
+<section id="play" hidden>
+  <div class="phead"><button class="btn" id="back" aria-label="Về bản đồ">⟵</button><h2 id="ptitle"></h2><span class="chip" id="pstar">⭐ 0</span></div>
+  <div class="bar"><i id="pbar"></i></div>
+  <div id="stage"></div>
+</section>
+
+<section id="bee" hidden><div id="beeBody"></div></section>
+
+<section id="album" hidden>
+  <div class="phead"><button class="btn" data-home aria-label="Về bản đồ">⟵</button><h2>My stickers <small class="vi2">· Hình dán của Cam</small></h2></div>
+  <div class="alb" id="alb"></div>
+</section>
+
+<section id="parent" hidden>
+  <div class="phead"><button class="btn" data-home aria-label="Về bản đồ">⟵</button><h2>For parents <small class="vi2">· Góc ba mẹ</small></h2></div>
+  <div class="stats" id="pstats"></div>
+  <div class="sec"><h3>Chủ đề của Day đang chọn</h3><select id="selU"></select><p class="hint">Đổi chủ đề thì các trạm của hôm nay sẽ làm lại từ đầu.</p></div>
+  <div class="sec"><h3>Giọng đọc mẫu</h3>
+    <label>Tốc độ đọc: <b id="rateo"></b><input type="range" id="rate" min="0.6" max="1.1" step="0.05"></label>
+    <label>Nguồn giọng: <select id="eng"><option value="auto">Tự động (giọng Claude, lỗi thì dùng giọng máy)</option><option value="device">Giọng có sẵn của máy</option></select></label>
+    <label id="voiceL" hidden>Giọng: <select id="voice"><option value="airy">Airy</option><option value="buttery">Buttery</option><option value="glassy">Glassy</option><option value="rounded">Rounded</option></select></label>
+    <label class="chk"><input type="checkbox" id="viOn"> Hiện nghĩa tiếng Việt dưới câu tiếng Anh</label>
+    <div class="row"><button class="btn spk" id="test">🔊 Thử giọng</button></div>
+    <p id="devst" class="hint"></p>
+  </div>
+  <div class="sec"><h3>Từ vựng hôm nay</h3><div class="words" id="tw"></div></div>
+  <div class="sec"><h3>Từ Cam hay nhầm</h3><div class="words" id="weak"></div><p class="hint">Những từ này sẽ tự quay lại trong phần ôn tập những ngày sau.</p></div>
+  <div class="sec"><h3>Cách dùng hiệu quả</h3><ul>
+    <li><b>Mỗi ngày 7 trạm, khoảng 40–45 phút, khó dần:</b> Level 1 Chữ (âm, từ mới, nghe – đọc từ, trò chơi lật thẻ) → Level 2 Câu (đọc câu, ghép câu, nói theo câu) → Level 3 Đoạn văn (đọc đoạn, trả lời đúng/sai, điền từ). Trong mỗi trạm cũng đi từ dễ đến khó: có tiếng đọc mẫu trước, tự đọc sau. Nếu Cam mệt có thể chia 2 buổi: sáng Level 1, tối Level 2–3.</li>
+    <li>Mỗi câu tiếng Anh có nghĩa tiếng Việt bên dưới. Khi Cam đã quen, ba mẹ có thể tắt nghĩa ở mục “Giọng đọc mẫu” để Cam tự hiểu.</li>
+    <li>1–2 buổi đầu ba mẹ ngồi cạnh chỉ cách bấm. Sau đó chỉ cần mở app, Cam tự làm theo bản đồ.</li>
+    <li>Cho Cam ngồi chỗ yên tĩnh, đeo tai nghe có micro nếu có, để máy nghe rõ.</li>
+    <li><b>Giọng (accent):</b> trẻ Việt hay nuốt âm cuối (cat → “ca”, six → “si”) và thiếu âm gió /s/. App sẽ nhắc “bật âm cuối”. Ba mẹ khen ngay khi Cam bật được âm cuối, mỗi lần chỉ sửa một âm.</li>
+    <li><b>Nói bắt chước (shadowing):</b> nghe chậm → nói → nghe thường → nói. Một câu nói 3 lần tốt hơn nhiều câu nói một lần.</li>
+    <li>Sau app, mở sách Cam đang học đúng chủ đề hôm nay, cho Cam chỉ tranh và gọi tên 5–10 phút.</li>
+    <li><b>🐝 Spelling Bee:</b> mục riêng có đủ 100 từ của 2 file thi (Grades 1&2 và Final Round). Mỗi ngày Cam tập hết cả 2 danh sách, khoảng 30–40 phút, có thể tách sáng một danh sách, tối một danh sách. Cam nghe từ, hỏi định nghĩa hoặc câu ví dụ, vừa nói to từng chữ cái vừa gõ. Ba mẹ xem “Từ Cam hay sai” ở cuối trang Spelling Bee.</li>
+    <li>Mỗi ngày học xong cả 7 trạm, Cam nhận một hình dán. 7 ngày liên tục có thể thưởng thật (đi chơi, sách mới).</li>
+    <li>Cam bấm vào Day nào cũng học được, không cần chờ sang ngày mới. Tiến độ chỉ lưu trên máy và trình duyệt đang dùng.</li>
+  </ul></div>
+  <div class="sec"><h3>Xoá tiến độ</h3><button class="btn" id="rst">Xoá toàn bộ tiến độ</button></div>
+</section>
+</div>
+<div id="pop" hidden><div class="popc" id="popc"></div></div>
+
+<script>
+{
+/* Each unit: w = [word, picture, Vietnamese]; s = [sentence, picture, Vietnamese]; st = story (ti/tv titles, l = [line, Vietnamese], q = [statement, true?, Vietnamese]) */
+const U=[
+{n:"Animals",vi:"Con vật",ic:"🐾",w:[["cat","🐱","con mèo"],["dog","🐶","con chó"],["fish","🐟","con cá"],["bird","🐦","con chim"],["duck","🦆","con vịt"],["frog","🐸","con ếch"],["horse","🐴","con ngựa"],["monkey","🐵","con khỉ"]],
+ s:[["This is a cat.","🐱","Đây là một con mèo."],["I have a dog.","🐶","Tớ có một con chó."],["The fish is blue.","🐟","Con cá màu xanh dương."],["Look at the monkey!","🐵","Nhìn con khỉ kìa!"]],
+ st:{ti:"My pets",tv:"Thú cưng của tớ",pic:"🐱🐶",l:[["I have a cat and a dog.","Tớ có một con mèo và một con chó."],["My cat is black.","Con mèo của tớ màu đen."],["My dog is big.","Con chó của tớ to."],["The cat can jump.","Con mèo biết nhảy."],["The dog can run.","Con chó biết chạy."]],q:[["The cat is black.",1,"Con mèo màu đen."],["The dog is small.",0,"Con chó nhỏ."],["The dog can run.",1,"Con chó biết chạy."]]}},
+{n:"Colours",vi:"Màu sắc",ic:"🎨",w:[["red","🔴","màu đỏ"],["blue","🔵","xanh dương"],["green","🟢","xanh lá"],["yellow","🟡","màu vàng"],["orange","🟠","màu cam"],["pink","🩷","màu hồng"],["purple","🟣","màu tím"],["black","⚫","màu đen"]],
+ s:[["The apple is red.","🍎","Quả táo màu đỏ."],["The frog is green.","🐸","Con ếch màu xanh lá."],["The ball is orange.","🏀","Quả bóng màu cam."],["The banana is yellow.","🍌","Quả chuối màu vàng."]],
+ st:{ti:"Colours",tv:"Màu sắc",pic:"🍎🐸🏀",l:[["Look! I can see a red apple.","Nhìn kìa! Tớ thấy một quả táo đỏ."],["I can see a green frog.","Tớ thấy một con ếch xanh lá."],["The ball is orange.","Quả bóng màu cam."],["My bag is purple.","Cặp của tớ màu tím."],["I like purple!","Tớ thích màu tím!"]],q:[["The apple is red.",1,"Quả táo màu đỏ."],["The frog is blue.",0,"Con ếch màu xanh dương."],["The bag is purple.",1,"Cái cặp màu tím."]]}},
+{n:"Numbers",vi:"Con số",ic:"🔢",w:[["one","1️⃣","số một"],["two","2️⃣","số hai"],["three","3️⃣","số ba"],["four","4️⃣","số bốn"],["five","5️⃣","số năm"],["six","6️⃣","số sáu"],["seven","7️⃣","số bảy"],["eight","8️⃣","số tám"]],
+ s:[["I am seven.","7️⃣","Tớ bảy tuổi."],["I can see two cats.","🐱🐱","Tớ nhìn thấy hai con mèo."],["There are three apples.","🍎🍎🍎","Có ba quả táo."],["How many birds? Four.","🐦🐦🐦🐦","Có bao nhiêu con chim? Bốn con."]],
+ st:{ti:"Count with me",tv:"Đếm cùng tớ",pic:"🦆🐟🐱",l:[["One, two, three!","Một, hai, ba!"],["I can see three ducks.","Tớ thấy ba con vịt."],["I can see five fish.","Tớ thấy năm con cá."],["How many cats? Two cats.","Có bao nhiêu con mèo? Hai con mèo."],["Count with me!","Đếm cùng tớ nào!"]],q:[["There are three ducks.",1,"Có ba con vịt."],["There are six fish.",0,"Có sáu con cá."],["There are two cats.",1,"Có hai con mèo."]]}},
+{n:"Family",vi:"Gia đình",ic:"👪",w:[["mother","👩","mẹ"],["father","👨","bố"],["sister","👧","chị / em gái"],["brother","👦","anh / em trai"],["baby","👶","em bé"],["grandmother","👵","bà"],["grandfather","👴","ông"],["family","👨‍👩‍👧‍👦","gia đình"]],
+ s:[["This is my mother.","👩","Đây là mẹ của tớ."],["My father is happy.","👨","Bố tớ đang vui."],["I love my baby brother.","👶","Tớ yêu em trai nhỏ của tớ."],["My grandmother is old.","👵","Bà của tớ đã già."]],
+ st:{ti:"My family",tv:"Gia đình tớ",pic:"👨‍👩‍👧",l:[["This is my family.","Đây là gia đình tớ."],["This is my mother and this is my father.","Đây là mẹ và đây là bố của tớ."],["I have a baby sister.","Tớ có một em gái nhỏ."],["She is small.","Em ấy bé xíu."],["We are happy!","Cả nhà tớ đều vui!"]],q:[["I have a baby sister.",1,"Tớ có một em gái nhỏ."],["The baby is big.",0,"Em bé thì to."],["The family is happy.",1,"Cả nhà đều vui."]]}},
+{n:"My body",vi:"Cơ thể",ic:"🙂",w:[["eye","👁️","mắt"],["ear","👂","tai"],["nose","👃","mũi"],["mouth","👄","miệng"],["hand","✋","bàn tay"],["foot","🦶","bàn chân"],["arm","💪","cánh tay"],["leg","🦵","chân"]],
+ s:[["I have two eyes.","👀","Tớ có hai con mắt."],["Touch your nose.","👃","Chạm vào mũi của bạn."],["Clap your hands.","👏","Vỗ tay nào."],["My arms are long.","💪","Tay của tớ dài."]],
+ st:{ti:"The funny monster",tv:"Chú quái vật vui nhộn",pic:"👾",l:[["Look at the monster!","Nhìn chú quái vật kìa!"],["It has three eyes.","Nó có ba con mắt."],["It has one big nose.","Nó có một cái mũi to."],["It has four arms.","Nó có bốn cánh tay."],["It is a funny monster!","Đó là một chú quái vật vui nhộn!"]],q:[["The monster has three eyes.",1,"Quái vật có ba con mắt."],["It has two noses.",0,"Nó có hai cái mũi."],["It has four arms.",1,"Nó có bốn cánh tay."]]}},
+{n:"Clothes",vi:"Quần áo",ic:"👕",w:[["hat","👒","cái mũ"],["shoe","👟","giày"],["sock","🧦","tất"],["shirt","👕","áo sơ mi / áo phông"],["dress","👗","váy liền"],["jeans","👖","quần bò"],["jacket","🧥","áo khoác"],["glasses","👓","kính"]],
+ s:[["I like your hat.","👒","Tớ thích mũ của bạn."],["Put on your socks.","🧦","Đi tất vào nào."],["Her dress is pink.","👗","Váy của bạn ấy màu hồng."],["My jacket is green.","🧥","Áo khoác của tớ màu xanh lá."]],
+ st:{ti:"Dress up",tv:"Mặc đồ nào",pic:"🧥👖👒",l:[["Let's dress up!","Mặc đồ thôi!"],["I put on my red jacket.","Tớ mặc áo khoác đỏ."],["I put on my blue jeans.","Tớ mặc quần bò xanh."],["I put on my big hat.","Tớ đội cái mũ to."],["Now I can go to the park!","Giờ tớ đi công viên được rồi!"]],q:[["The jacket is red.",1,"Áo khoác màu đỏ."],["The jeans are green.",0,"Quần bò màu xanh lá."],["The hat is big.",1,"Cái mũ to."]]}},
+{n:"Food",vi:"Đồ ăn",ic:"🍎",w:[["apple","🍎","quả táo"],["banana","🍌","quả chuối"],["egg","🥚","quả trứng"],["milk","🥛","sữa"],["bread","🍞","bánh mì"],["cake","🍰","bánh ngọt"],["rice","🍚","cơm"],["ice cream","🍦","kem"]],
+ s:[["I like bananas.","🍌","Tớ thích chuối."],["Can I have some milk?","🥛","Cho tớ ít sữa được không?"],["I eat rice for lunch.","🍚","Tớ ăn cơm vào bữa trưa."],["The cake is yummy!","🍰","Bánh ngon quá!"]],
+ st:{ti:"Lunch time",tv:"Giờ ăn trưa",pic:"🍚🥚🍦",l:[["It is lunch time.","Đến giờ ăn trưa rồi."],["I have rice and an egg.","Tớ có cơm và một quả trứng."],["My brother has bread.","Anh tớ có bánh mì."],["Mum has an apple.","Mẹ có một quả táo."],["We all like ice cream!","Cả nhà đều thích kem!"]],q:[["I have rice and an egg.",1,"Tớ có cơm và một quả trứng."],["My brother has a cake.",0,"Anh tớ có bánh ngọt."],["We like ice cream.",1,"Cả nhà thích kem."]]}},
+{n:"Toys",vi:"Đồ chơi",ic:"🧸",w:[["ball","⚽","quả bóng"],["doll","🪆","búp bê"],["kite","🪁","cái diều"],["robot","🤖","rô-bốt"],["teddy","🧸","gấu bông"],["car","🚗","ô tô"],["train","🚂","tàu hoả"],["balloon","🎈","bóng bay"]],
+ s:[["This is my robot.","🤖","Đây là rô-bốt của tớ."],["I can fly a kite.","🪁","Tớ biết thả diều."],["Where is the ball?","⚽","Quả bóng ở đâu?"],["The teddy is under the bed.","🧸","Gấu bông ở dưới gầm giường."]],
+ st:{ti:"My toy box",tv:"Hộp đồ chơi của tớ",pic:"🤖🚂🧸",l:[["Open the toy box!","Mở hộp đồ chơi ra nào!"],["There is a robot in the box.","Trong hộp có một con rô-bốt."],["There is a doll and a train.","Có một búp bê và một tàu hoả."],["Where is my teddy?","Gấu bông của tớ đâu rồi?"],["It is under the bed!","Nó ở dưới gầm giường!"]],q:[["There is a robot in the box.",1,"Trong hộp có rô-bốt."],["The teddy is in the box.",0,"Gấu bông ở trong hộp."],["There is a train.",1,"Có một tàu hoả."]]}},
+{n:"School",vi:"Trường học",ic:"🏫",w:[["book","📕","quyển sách"],["pen","🖊️","bút mực"],["pencil","✏️","bút chì"],["ruler","📏","thước kẻ"],["bag","🎒","cặp sách"],["teacher","🧑‍🏫","cô / thầy giáo"],["computer","💻","máy tính"],["crayon","🖍️","bút sáp màu"]],
+ s:[["Open your book.","📖","Mở sách ra nào."],["This is my pencil.","✏️","Đây là bút chì của tớ."],["Is this your bag?","🎒","Đây có phải cặp của bạn không?"],["My teacher is nice.","🧑‍🏫","Cô giáo của tớ rất hiền."]],
+ st:{ti:"In my bag",tv:"Trong cặp của tớ",pic:"🎒📕✏️",l:[["This is my school bag.","Đây là cặp sách của tớ."],["There are two books in my bag.","Trong cặp có hai quyển sách."],["I have a pen and a pencil.","Tớ có một bút mực và một bút chì."],["My ruler is long.","Thước kẻ của tớ dài."],["I love my school!","Tớ yêu trường của tớ!"]],q:[["There are two books.",1,"Có hai quyển sách."],["The ruler is short.",0,"Thước kẻ ngắn."],["I have a pencil.",1,"Tớ có bút chì."]]}},
+{n:"My home",vi:"Ngôi nhà",ic:"🏠",w:[["house","🏠","ngôi nhà"],["bed","🛏️","cái giường"],["chair","🪑","cái ghế"],["sofa","🛋️","ghế sô-pha"],["door","🚪","cửa ra vào"],["window","🪟","cửa sổ"],["bath","🛁","bồn tắm"],["clock","🕐","đồng hồ"]],
+ s:[["This is my house.","🏠","Đây là nhà của tớ."],["The cat is on the sofa.","🛋️","Con mèo ở trên ghế sô-pha."],["Close the door, please.","🚪","Làm ơn đóng cửa lại."],["Sit on the chair.","🪑","Ngồi lên ghế nào."]],
+ st:{ti:"Where is the cat?",tv:"Con mèo đâu rồi?",pic:"🐱🛁",l:[["Where is my cat?","Con mèo của tớ đâu rồi?"],["Is it on the bed? No!","Nó ở trên giường à? Không!"],["Is it under the chair? No!","Nó ở dưới ghế à? Không!"],["Is it in the bath? Yes!","Nó ở trong bồn tắm à? Đúng rồi!"],["Silly cat!","Mèo ngốc quá!"]],q:[["The cat is on the bed.",0,"Con mèo ở trên giường."],["The cat is in the bath.",1,"Con mèo ở trong bồn tắm."],["The cat is silly.",1,"Con mèo ngốc nghếch."]]}},
+{n:"Actions",vi:"Hoạt động",ic:"🏃",w:[["run","🏃","chạy"],["swim","🏊","bơi"],["sing","🎤","hát"],["dance","💃","nhảy múa"],["sleep","😴","ngủ"],["read","📖","đọc"],["draw","🎨","vẽ"],["clap","👏","vỗ tay"]],
+ s:[["I can swim.","🏊","Tớ biết bơi."],["Can you sing?","🎤","Bạn biết hát không?"],["Let's dance!","💃","Cùng nhảy nào!"],["The baby is sleeping.","😴","Em bé đang ngủ."]],
+ st:{ti:"I can!",tv:"Tớ làm được!",pic:"🏃🏊🐦",l:[["I can run.","Tớ biết chạy."],["I can swim.","Tớ biết bơi."],["I can't fly.","Tớ không biết bay."],["A bird can fly!","Con chim biết bay!"],["What can you do?","Còn bạn làm được gì?"]],q:[["I can swim.",1,"Tớ biết bơi."],["I can fly.",0,"Tớ biết bay."],["A bird can fly.",1,"Con chim biết bay."]]}},
+{n:"Transport",vi:"Phương tiện",ic:"🚌",w:[["bus","🚌","xe buýt"],["bike","🚲","xe đạp"],["boat","⛵","con thuyền"],["plane","✈️","máy bay"],["helicopter","🚁","trực thăng"],["motorbike","🏍️","xe máy"],["lorry","🚚","xe tải"],["ship","🚢","tàu thuỷ"]],
+ s:[["I go to school by bus.","🚌","Tớ đi học bằng xe buýt."],["I can ride a bike.","🚲","Tớ biết đi xe đạp."],["Look at the plane!","✈️","Nhìn máy bay kìa!"],["My dad has a motorbike.","🏍️","Bố tớ có một chiếc xe máy."]],
+ st:{ti:"Going to the beach",tv:"Đi biển",pic:"🏖️🚢⛵",l:[["We go to the beach by car.","Nhà tớ đi biển bằng ô tô."],["We see a big ship.","Tớ thấy một con tàu to."],["We see a small boat.","Tớ thấy một con thuyền nhỏ."],["Look! A plane in the sky!","Nhìn kìa! Máy bay trên trời!"],["I love the beach!","Tớ yêu biển!"]],q:[["We go by bus.",0,"Nhà tớ đi bằng xe buýt."],["The ship is big.",1,"Con tàu to."],["We see a plane.",1,"Tớ thấy máy bay."]]}}
+];
+const FAM=[["cat","hat","bat","mat","rat"],["can","fan","man","pan","van"],["big","pig","dig","wig","fig"],["hop","mop","top","pop"],["bug","hug","mug","rug"],["hen","pen","ten","men"],["sit","hit","bit","kit"],["sun","run","fun","bun"],["cap","map","tap","nap"],["dog","log","fog","hog"],["pet","net","wet","jet","vet"],["bin","pin","win","fin"]];
+const END=[["cat","cap","can"],["bed","bet","beg"],["pig","pin","pit"],["bus","bun","bug"],["hot","hop","hog"],["map","mat","man"],["sit","six","sip"],["cup","cut","cub"]];
+const VOW=[["cat","cut","cot"],["bed","bad","bud"],["pin","pen","pan"],["hat","hot","hut"],["big","bag","bug"],["sit","sat","set"]];
+const STK=["🦁","🐼","🦄","🐙","🦖","🐳","🦋","🐧","🦊","🐨","🐯","🦒","🐬","🦉","🐢","🦀","🐝","🦩","🐰","🐻","🐸","🦜","🐲","🐞"];
+const LV={1:["Words","Chữ"],2:["Sentences","Câu"],3:["Story","Đoạn văn"]};
+const ST=[{ic:"🔤",e:"Sounds",n:"Âm và chữ",lv:1},{ic:"🃏",e:"New words",n:"Từ mới",lv:1},{ic:"👂",e:"Word check",n:"Nghe và đọc từ",lv:1},{ic:"🎮",e:"Card game",n:"Lật thẻ",lv:1},{ic:"🧩",e:"Sentences",n:"Đọc và ghép câu",lv:2},{ic:"🗣️",e:"Speak",n:"Nói theo câu",lv:2},{ic:"📚",e:"Story",n:"Đọc đoạn văn",lv:3}];
+const NS=ST.length;
+const POS=[[28,11],[72,22],[28,33],[72,45],[28,56],[72,67],[30,78]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const dkey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const W={};U.forEach((u,ui)=>u.w.forEach(([w,p,v])=>{W[w]={w,p,v,ui}}));
+
+let st={day:0,stars:0,stk:[],days:[],weak:{},studied:[],rate:0.85,voice:"airy",today:null,mins:{},vi:true};
+try{const s=JSON.parse(localStorage.getItem("camcam1")||"null");if(s)st={...st,...s}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem("camcam1",JSON.stringify(st))}catch(e){}};
+const save=saveLocal;
+function nextDay(){let n=1;while(st.dd.includes(n))n++;return n}
+function today(){if(!Array.isArray(st.dd))st.dd=Array.from({length:(st.days||[]).length},(_,i)=>i+1);if(!st.dp||typeof st.dp!=="object")st.dp={};if(!st.cur)st.cur=nextDay();
+  const n=st.cur;let r=st.dp[n];
+  if(!r){r=st.dp[n]={unit:(n-1)%U.length,done:Array(NS).fill(st.dd.includes(n)?1:0)};if(st.today&&st.today.date===dkey()&&n===st.dd.length+1&&Array.isArray(st.today.done)){r.unit=st.today.unit;r.done=st.today.done.slice()}st.today=null;save()}
+  while(r.done.length<NS)r.done.push(0);r.n=n;return r}
+const stkOf=n=>st.stk.find(s=>s.n===n)||(st.stk.every(s=>!s.n)?st.stk[n-1]:null);
+function streak(){const d=new Date();if(!st.days.includes(dkey(d)))d.setDate(d.getDate()-1);let n=0;while(st.days.includes(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+
+/* ---------- audio ---------- */
+let T=null,D=null,lineCb=null,mic={},micDenied=false,tok=0,tFail=0,tState="idle";
+const SS=window.speechSynthesis;
+const useT=()=>T&&st.eng!=="device";
+function beep(ok){try{const A=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(A.state==="suspended")A.resume();const t=A.currentTime;(ok?[660,880,1175]:[330,247]).forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type=ok?"triangle":"sine";o.frequency.value=f;const s=t+i*.1;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(ok?.22:.18,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.2);o.connect(g).connect(A.destination);o.start(s);o.stop(s+.22)})}catch(e){}}
+function enVoice(){const vs=SS?SS.getVoices():[];return vs.find(v=>/^en[-_]US/i.test(v.lang)&&/samantha|google|aria|jenny/i.test(v.name))||vs.find(v=>/^en[-_](US|GB)/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))}
+if(SS&&"onvoiceschanged" in SS)SS.onvoiceschanged=()=>{};
+const keepU=[];
+function ssSay(text,rate){return new Promise(res=>{if(!SS)return res();let fin=false;const end=()=>{if(fin)return;fin=true;clearTimeout(wd);const k=keepU.indexOf(u);if(k>=0)keepU.splice(k,1);res()};
+  const u=new SpeechSynthesisUtterance(text);u.lang="en-US";const v=enVoice();if(v)u.voice=v;u.rate=Math.max(0.5,Math.min(1.3,rate||0.85));u.volume=1;u.onend=u.onerror=end;keepU.push(u);
+  const wd=setTimeout(end,1500+String(text).length*160/(u.rate||1));
+  try{SS.resume&&SS.resume();SS.speak(u)}catch(e){end()}})}
+/* first touch unlocks sound on iPad/iPhone */
+let unlocked=false;
+function unlock(){if(unlocked)return;unlocked=true;try{if(SS){const u=new SpeechSynthesisUtterance(" ");u.volume=0;SS.speak(u)}}catch(e){}try{const A=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());A.resume&&A.resume()}catch(e){}}
+["pointerdown","touchend","keydown"].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+function tBad(){tFail++;if(tFail>=2){T=null;devStatus()}}
+const tRate=r=>Math.max(0.7,Math.min(1.5,r));
+function stopAudio(){tok++;try{SS&&SS.cancel()}catch(e){}try{T&&T.stop()}catch(e){}}
+/* Claude voice first; if it fails or stays silent, the device voice speaks instead */
+function tSpeak(arg,fallback){const my=tok;let started=false,done=false;tState="idle";
+  return new Promise(res=>{
+    const go=()=>{if(done)return;done=true;clearTimeout(wd);if(tok===my)res(fallback());else res()};
+    const wd=setTimeout(()=>{if(!started&&tState!=="speaking"){try{T&&T.stop()}catch(e){}tBad();go()}},3500);
+    const offS=()=>{started=true};tStartCb=offS;
+    T.speak(arg).then(()=>{if(done)return;done=true;clearTimeout(wd);tFail=0;res()},e=>{if(done)return;const c=e&&e.code;
+      if(c==="not_granted"){T=null;devStatus()}else if(c!=="busy"&&c!=="rate_limited"&&tok===my)tBad();
+      if(tok!==my){done=true;clearTimeout(wd);return res()}go()})})}
+let tStartCb=null;
+function say(text,slow){stopAudio();const r=slow?0.7:st.rate;
+  if(useT())return tSpeak([{text:String(text),language:"en",rate:tRate(r),voice:st.voice}],()=>ssSay(text,slow?0.6:st.rate*0.95));
+  return ssSay(text,slow?0.6:st.rate*0.95)}
+async function readAlong(lines,on){stopAudio();const my=tok,r=st.rate*0.95;
+  if(useT()){lineCb=on;let ok=true;await tSpeak(lines.map((text,i)=>({text,id:"L"+i,language:"en",rate:tRate(r),voice:st.voice})),()=>{ok=false});lineCb=null;if(ok||tok!==my){on(-1);return}}
+  for(let i=0;i<lines.length;i++){if(tok!==my)break;on(i);await ssSay(lines[i],r)}on(-1)}
+(async()=>{const c=window.claude;if(!c||typeof c.use!=="function")return;
+  try{T=await c.use("tts");if(T){T.onLine(({id})=>{if(tStartCb)tStartCb();if(lineCb&&id)lineCb(+String(id).slice(1))});if(T.onState)T.onState(({state})=>{tState=state;if(state==="speaking"&&tStartCb)tStartCb()})}}catch(e){T=null}
+  try{D=await c.use("dictation");if(D){D.onPartial(({text})=>mic.partial&&mic.partial(text));D.onFinal(({text})=>mic.final&&mic.final(text));D.onState(({state})=>mic.state&&mic.state(state))}}catch(e){D=null}
+  devStatus()})();
+
+/* ---------- bilingual text helpers ---------- */
+const I=(en,vi)=>'<p class="pr ins"><button class="insb" data-say="'+esc(en)+'" aria-label="Nghe câu lệnh">🔊</button> <span class="en">'+esc(en)+'</span><br><span class="vi2">'+esc(vi)+"</span></p>";
+const H=(en,vi)=>'<p class="hint"><span class="en">'+esc(en)+"</span> · "+esc(vi)+"</p>";
+const VI=(vi,hide)=>'<div class="vi tr'+(hide||!st.vi?" off":"")+'">🇻🇳 '+esc(vi)+"</div>";
+const wordsHTML=t=>t.split(/\s+/).map(o=>'<span class="tw" data-w="'+esc(o.replace(/[^A-Za-z' ]/g,""))+'">'+esc(o)+"</span>").join(" ");
+document.addEventListener("click",e=>{const s=e.target.closest(".tw");if(s&&s.dataset.w)say(s.dataset.w,true);const q=e.target.closest("[data-say]");if(q)say(q.dataset.say)});
+
+/* ---------- speech scoring ---------- */
+const NUM={"1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","to":"two","too":"two","for":"four","won":"one","ate":"eight","mom":"mum","mommy":"mum"};
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9\s-]/g," ").split(/[\s-]+/).filter(Boolean).map(w=>NUM[w]||w);
+const has=(h,w)=>h.has(w)||h.has(w+"s")||h.has(w+"es")||(w.endsWith("s")&&h.has(w.slice(0,-1)));
+function tip(o){const w=o.replace(/[^A-Za-z']/g,"");const l=w.slice(-1).toLowerCase();return "<b>"+esc(w)+"</b>"+("bcdfgkmnpstvxz".includes(l)&&l?" (bật âm cuối “"+esc(l)+"”)":"")}
+function micUI(host,target,cb){
+  const toks=target.split(/\s+/).map(o=>({o,n:norm(o)[0]||""})),real=toks.filter(t=>t.n);
+  if(!D||micDenied){host.innerHTML='<div class="row"><button class="btn mic">✓ I said it! · Con đã nói rồi</button></div>'+H("Listen, then say it two times.","Nghe mẫu, rồi nói to theo 2 lần nhé");
+    host.querySelector("button").onclick=e=>{beep(1);e.target.disabled=true;e.target.textContent="⭐ Good job! · Giỏi lắm!";cb(1)};return}
+  host.innerHTML='<div class="row"><button class="btn mic">🎤 Speak · Bấm rồi nói</button></div><div class="heard"></div><div class="fb"></div>';
+  const b=host.querySelector(".mic"),hd=host.querySelector(".heard"),fb=host.querySelector(".fb");let tries=0;
+  b.onclick=()=>{
+    if(b._stop){b._stop();return}
+    stopAudio();
+    let fin="",cur="",ended=false,lis=false,timer;
+    const heard=()=>new Set(norm(fin+" "+cur));
+    const show=()=>{const h=heard();hd.innerHTML=toks.map(t=>t.n?'<span class="'+(has(h,t.n)?"ok":"no")+'">'+esc(t.o)+"</span>":esc(t.o)).join(" ")};
+    const finish=()=>{if(ended)return;ended=true;clearTimeout(timer);mic={};b._stop=null;b.classList.remove("on");b.textContent="🎤 Again · Nói lại";tries++;
+      const h=heard(),miss=real.filter(t=>!has(h,t.n)),sc=real.length?1-miss.length/real.length:0;
+      if(!(fin+cur).trim()){hd.textContent="";fb.innerHTML="<b>Louder, please!</b> · Máy chưa nghe thấy, Cam nói to và rõ hơn nhé!"}
+      else{show();if(sc>.99){fb.innerHTML='<b class="g">Excellent! · Tuyệt vời! 🌟</b>';beep(1)}
+        else if(sc>=.7){fb.innerHTML='<b class="g">Good job! · Tốt lắm!</b> Nói rõ thêm: '+miss.map(t=>tip(t.o)).join(", ");beep(1)}
+        else fb.innerHTML="<b>Try again!</b> · Nghe mẫu chậm rồi thử lại nhé. Chú ý: "+miss.slice(0,3).map(t=>tip(t.o)).join(", ")}
+      if(tries>=2&&sc<.7){const x=document.createElement("button");x.className="lnk";x.textContent="Ba mẹ nghe thấy Cam nói đúng rồi ✓";x.onclick=()=>{x.remove();fb.innerHTML='<b class="g">Good job! · Giỏi lắm! ⭐</b>';beep(1);cb(1)};fb.append(document.createElement("br"),x)}
+      cb(sc)};
+    const stopNow=()=>{clearTimeout(timer);Promise.resolve(D.stop()).catch(()=>{}).finally(()=>setTimeout(finish,250))};
+    b._stop=stopNow;
+    mic={partial:t=>{cur=t;show()},final:t=>{fin+=" "+t;cur="";show();const h=new Set(norm(fin));if(real.every(x=>has(h,x.n)))stopNow()},state:s=>{if(s==="listening")lis=true;else if(s==="idle"&&lis)finish()}};
+    b.classList.add("on");b.textContent="⏹ Done · Nói xong";hd.textContent="Listening… · Đang nghe Cam nói";fb.textContent="";
+    Promise.resolve().then(()=>D.start()).catch(e=>{ended=true;clearTimeout(timer);mic={};b._stop=null;b.classList.remove("on");
+      if(String(e&&(e.code||e.message||e)).includes("not_granted")){micDenied=true;micUI(host,target,cb)}else{b.textContent="🎤 Speak · Bấm rồi nói";hd.textContent="";fb.textContent="Chưa bật được micro. Bấm lại nhé."}});
+    timer=setTimeout(stopNow,Math.max(6000,real.length*1500));
+  };
+}
+
+/* ---------- the day's tasks: each station goes easy -> harder; stations go words -> sentences -> story ---------- */
+const P=(say,ans,keys,mode,x)=>({ty:"pick",say,ans,mode,opts:keys.map(k=>({k,s:mode==="pic"&&W[k]?W[k].p:k})),...x});
+const others=(t,pool,n)=>shuf([t,...shuf(pool.filter(x=>x!==t)).slice(0,n-1)]);
+const clean=w=>w.replace(/[^A-Za-z']/g,"");
+function review(ui){const wk=Object.entries(st.weak).filter(([w,c])=>c>0&&W[w]&&W[w].ui!==ui).sort((a,b)=>b[1]-a[1]).map(([w])=>W[w]);
+  const old=shuf(st.studied.filter(i=>i!==ui).flatMap(i=>U[i].w.map(x=>W[x[0]])));const r=[];
+  for(const e of [...wk,...old])if(!r.includes(e)&&r.length<4)r.push(e);return shuf(r)}
+function gap(s,li,ui){const ws=s.l[li][0].split(" ");const cand=ws.map((w,i)=>({w:clean(w),i})).filter(x=>x.w.length>=3&&!/^(the|and|this|is|are|can|has|have|there|it)$/i.test(x.w));
+  const inU=cand.filter(x=>W[x.w.toLowerCase()]);const pk=(inU.length?inU:cand.length?cand:[{w:clean(ws[0]),i:0}])[0];
+  const pool=[...new Set([...U[ui].w.map(x=>x[0]),...s.l.flatMap(l=>l[0].split(" ").map(clean))].filter(w=>w.length>=3&&w.toLowerCase()!==pk.w.toLowerCase()&&!w.includes(" ")))];
+  return {ty:"gap",s,li,wi:pk.i,ans:pk.w,opts:shuf([pk.w,...shuf(pool).slice(0,2)])}}
+const B=[
+ ui=>{const f=FAM[ui%FAM.length],n=st.cur||1,t=[];
+   shuf(f).slice(0,4).forEach(w=>t.push(P(w,w,others(w,f,3),"txt",{p:["Listen and choose the word.","Nghe và chọn từ đúng"]})));
+   [END[(n+ui)%END.length],VOW[(n+ui)%VOW.length]].forEach(set=>{const w=set[Math.random()*set.length|0];t.push(P(w,w,shuf(set),"txt",{p:["Listen carefully. Choose the word.","Nghe thật kĩ âm giữa và âm cuối nhé!"]}))});
+   shuf(f).slice(0,2).forEach(w=>t.push({ty:"spell",w}));return t},
+ ui=>U[ui].w.map(e=>({ty:"speak",pic:e[1],text:e[0],vi:e[2],word:1})),
+ (ui,rv)=>{const L=[...shuf(U[ui].w).slice(0,4).map(e=>W[e[0]]),...rv.slice(0,1)],R=[...shuf(U[ui].w).slice(0,4).map(e=>W[e[0]]),...rv.slice(1,2)];
+   return [...L.map(e=>P(e.w,e.w,others(e.w,U[e.ui].w.map(x=>x[0]),4),"pic",{p:["Listen and choose the picture.","Nghe và chọn hình đúng"],wk:e.w})),
+     ...R.map(e=>P(null,e.w,others(e.w,U[e.ui].w.map(x=>x[0]),4),"pic",{p:["Read and choose the picture.","Cam tự đọc chữ, rồi chọn hình"],show:e.w,after:e.w,afterVi:e.v,wk:e.w}))]},
+ (ui,rv)=>[{ty:"memo",ws:shuf(U[ui].w).slice(0,6).map(e=>W[e[0]]),r:1},{ty:"memo",ws:shuf([...shuf(U[ui].w).slice(0,6-Math.min(3,rv.length)).map(e=>W[e[0]]),...rv.slice(0,3)]),r:2}],
+ ui=>{const u=U[ui];return[...shuf(u.s).slice(0,3).map(s=>P(null,s[1],others(s[1],u.s.map(x=>x[1]),3),"pic",{p:["Read the sentence. Choose the picture.","Đọc câu, rồi chọn hình đúng"],show:s[0],after:s[0],afterVi:s[2]})),
+   ...shuf(u.s).map(s=>({ty:"build",en:s[0],pic:s[1],vi:s[2]}))]},
+ ui=>[...U[ui].s.map(s=>({ty:"speak",pic:s[1],text:s[0],vi:s[2]})),...U[ui].st.l.slice(0,2).map(l=>({ty:"speak",pic:U[ui].st.pic,text:l[0],vi:l[1]}))],
+ ui=>{const s=U[ui].st,g=shuf([1,2,3,4]).slice(0,2).sort();return[{ty:"story",s},...s.q.map(q=>({ty:"yn",q:q[0],a:q[1],vi:q[2],pic:s.pic})),...g.map(li=>gap(s,li,ui))]}
+];
+
+/* ---------- player ---------- */
+let run=null;const stage=$("#stage");
+function show(id){["home","play","album","parent","bee"].forEach(s=>{$("#"+s).hidden=s!==id});window.scrollTo(0,0)}
+function startStation(k){const td=today();run={k,t:B[k](td.unit,review(td.unit)),i:0,stars:0,combo:0,t0:Date.now()};const s=ST[k];
+  $("#ptitle").innerHTML=s.ic+" "+esc(s.e)+' <small class="vi2">· '+esc(s.n)+'</small><span class="lvt lv'+s.lv+'">Level '+s.lv+" · "+esc(LV[s.lv][1])+"</span>";show("play");rTask()}
+function rTask(){const t=run.t[run.i];$("#pbar").style.width=(run.i/run.t.length*100)+"%";$("#pstar").textContent="⭐ "+run.stars;R[t.ty](t)}
+function done(ok,delay){const r=run;if(!r||r.busy)return;r.busy=1;if(ok){r.stars++;r.combo++;fly(r.combo>=3&&r.combo%3===0?"🔥 Combo "+r.combo+"!":"⭐")}else r.combo=0;
+  setTimeout(()=>{if(run!==r)return;r.busy=0;r.i++;r.i>=r.t.length?finish():rTask()},delay||0)}
+function fly(txt){const s=document.createElement("span");s.className="fly";s.textContent=txt;if(txt.length>2){s.classList.add("combo");say("Combo! Super!")}document.body.append(s);setTimeout(()=>s.remove(),1100);$("#pstar").textContent="⭐ "+run.stars}
+function weak(w,ok){if(!w||!W[w])return;st.weak[w]=Math.max(0,(st.weak[w]||0)+(ok?-1:2));save()}
+function reveal(){const v=stage.querySelector(".tr.hid");if(v){v.classList.remove("hid","off")}}
+const R={
+ pick(t){stage.innerHTML=I(t.p[0],t.p[1])+(t.say?'<div class="row"><button class="btn spk" id="rep">🔊 Again · Nghe lại</button></div>':"")+(t.show?'<div class="word'+(t.show.includes(" ")?" sent":"")+'">'+esc(t.show)+"</div>"+(t.afterVi?'<div class="vi tr hid off">🇻🇳 '+esc(t.afterVi)+"</div>":""):"")+
+   '<div class="opts '+t.mode+'">'+t.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(t.mode==="pic"?'<span class="emo">'+esc(o.s)+"</span>":'<span class="ow">'+esc(o.s)+"</span>")+"</button>").join("")+"</div>";
+   if(t.say){$("#rep").onclick=()=>say(t.say);setTimeout(()=>say(t.say),350)}
+   let miss=0;stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=t.opts[b.dataset.i];
+     if(o.k===t.ans){b.classList.add("right");beep(1);reveal();stage.querySelectorAll(".opt").forEach(x=>x.disabled=true);if(t.after)say(t.after);weak(t.wk,miss===0);done(miss===0,t.after?(t.after.includes(" ")?2800:1600):900)}
+     else{b.classList.add("wrong");b.disabled=true;beep(0);miss++;if(t.say)say(t.say,true)}})},
+ speak(t){stage.innerHTML=I(t.word?"Listen and say the word.":"Listen and say the sentence.",t.word?"Nghe rồi nói theo từ":"Nghe rồi nói theo cả câu")+'<div class="card"><div class="xl">'+esc(t.pic)+'</div><div class="word'+(t.word?"":" sent")+'">'+(t.word?esc(t.text):wordsHTML(t.text))+"</div>"+(t.word?'<div class="vi">🇻🇳 '+esc(t.vi)+"</div>":VI(t.vi)+H("Tap a word to hear it.","Chạm vào từ để nghe riêng từ đó"))+"</div>"+
+   '<div class="row"><button class="btn spk" id="a1">🔊 Listen · Nghe</button><button class="btn spk" id="a2">🐢 Slow · Nghe chậm</button></div><div id="mic"></div><button class="btn go" id="nx" disabled>Next · Tiếp theo ➜</button>';
+   $("#a1").onclick=()=>say(t.text);$("#a2").onclick=()=>say(t.text,true);setTimeout(()=>say(t.text),350);
+   let best=0;const nx=$("#nx"),en=setTimeout(()=>{nx.disabled=false},9000);
+   micUI($("#mic"),t.text,sc=>{best=Math.max(best,sc);nx.disabled=false;clearTimeout(en)});
+   nx.onclick=()=>{clearTimeout(en);if(t.word)weak(t.text,best>=.7);done(best>=.7,0)}},
+ spell(t){const w=t.w,L=w.split(""),ex=shuf("abdefghiklmnoprstuw".split("").filter(c=>!w.includes(c))).slice(0,2),tl=shuf([...L,...ex]);
+   stage.innerHTML=I("Listen and spell the word.","Nghe rồi ghép chữ thành từ")+'<div class="row"><button class="btn spk" id="rep">🔊 Again · Nghe lại</button><button class="btn spk" id="rep2">🐢 Slow · Nghe chậm</button></div><div class="slots">'+L.map(()=>'<span class="slot"></span>').join("")+'</div><div class="fb" id="sfb"></div><div class="tiles">'+tl.map((c,i)=>'<button class="tile" data-i="'+i+'">'+c+"</button>").join("")+'</div><div class="row"><button class="btn" id="sre">↺ Start again · Làm lại</button><button class="btn go" id="sok" style="width:auto;flex:1;margin:0">✔ Check · Kiểm tra</button></div>';
+   $("#rep").onclick=()=>say(w);$("#rep2").onclick=()=>say(w,true);setTimeout(()=>say(w),350);
+   const sl=stage.querySelectorAll(".slot"),tb=stage.querySelectorAll(".tile"),fb=$("#sfb");let pick=[],miss=0,lock=false;
+   const draw=()=>{sl.forEach((x,i)=>{x.textContent=pick[i]!=null?tl[pick[i]]:"";x.classList.remove("f","bad")});tb.forEach((b,i)=>b.style.visibility=pick.includes(i)?"hidden":"visible")};
+   tb.forEach((b,i)=>b.onclick=()=>{if(lock||pick.length>=L.length)return;pick.push(i);draw()});
+   $("#sre").onclick=()=>{if(lock)return;pick=[];draw()};
+   $("#sok").onclick=()=>{if(lock)return;if(pick.length<L.length){fb.textContent="Fill all the boxes · Ghép đủ các ô nhé";return}
+     const got=pick.map(i=>tl[i]).join("");
+     if(got===w){lock=true;sl.forEach(x=>x.classList.add("f"));beep(1);say(w+". "+spellOut(w));fb.innerHTML='<b class="g">Correct! · Đúng rồi!</b>';done(miss===0,2600)}
+     else{beep(0);miss++;lock=true;sl.forEach((x,i)=>{if(got[i]!==w[i])x.classList.add("bad")});fb.innerHTML='Đúng là: <b class="rightw">'+esc(w)+'</b><br><span class="vi2">Nhìn kĩ… rồi Cam tự ghép lại nhé</span>';say(spellOut(w),true);
+       setTimeout(()=>{pick=[];draw();fb.innerHTML="🙈 Now spell it from memory · Giờ Cam tự nhớ và ghép lại";lock=false},3500)}}},
+ build(t){const L=t.en.split(" ");let tl=shuf(L.map((w,i)=>({w,i})));if(tl.every((x,j)=>x.i===j))tl.reverse();
+   stage.innerHTML=I("Put the words in order.","Sắp xếp các từ thành câu đúng")+'<div class="card"><div class="xl">'+esc(t.pic)+'</div><div class="vi">🇻🇳 '+esc(t.vi)+'</div></div><div class="built" id="bl"><span class="ph">…</span></div><div class="tiles wt">'+tl.map((x,k)=>'<button class="tile wd" data-k="'+k+'">'+esc(x.w)+"</button>").join("")+'</div><div class="row"><button class="btn spk" id="hint">🔊 Help · Nghe gợi ý</button></div>';
+   const bl=$("#bl");let pos=0,miss=0;$("#hint").onclick=()=>{say(t.en,true);miss++};
+   stage.querySelectorAll(".wd").forEach(b=>b.onclick=()=>{const x=tl[+b.dataset.k];if(pos>=L.length)return;
+     if(x.w===L[pos]){if(!pos)bl.innerHTML="";const s=document.createElement("span");s.textContent=x.w;bl.append(s);b.style.visibility="hidden";pos++;say(clean(x.w)||x.w,true);
+       if(pos===L.length){beep(1);bl.classList.add("okb");setTimeout(()=>say(t.en),700);done(miss<2,2600)}}
+     else{beep(0);miss++;b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")}})},
+ story(t){const s=t.s;stage.innerHTML=I("Listen and read.","Nghe và đọc theo đoạn văn")+'<div class="story"><div class="xl ctr">'+esc(s.pic)+"</div><h3>"+esc(s.ti)+'</h3><p class="vi2 ctr">'+esc(s.tv)+"</p>"+s.l.map(x=>'<div class="lb"><p class="ln">'+wordsHTML(x[0])+"</p>"+VI(x[1])+"</div>").join("")+"</div>"+H("Tap a word to hear it.","Chạm vào từ nào để nghe từ đó")+
+   '<div class="row"><button class="btn spk" id="ra">▶ Listen · Nghe cả đoạn</button><button class="btn spk" id="tv">🇻🇳 Meaning · Hiện / ẩn nghĩa</button></div>'+I("Now read the story aloud.","Bây giờ Cam tự đọc to cả đoạn nhé!")+'<div id="mic"></div><button class="btn go" id="nx">Questions · Trả lời câu hỏi ➜</button>';
+   const ln=stage.querySelectorAll(".ln"),go=()=>readAlong(s.l.map(x=>x[0]),i=>ln.forEach((e,j)=>e.classList.toggle("hl",j===i)));
+   $("#ra").onclick=go;$("#tv").onclick=()=>{st.vi=!st.vi;save();stage.querySelectorAll(".tr").forEach(e=>e.classList.toggle("off",!st.vi))};
+   setTimeout(go,400);let best=0;micUI($("#mic"),s.l.map(x=>x[0]).join(" "),sc=>{best=Math.max(best,sc)});
+   $("#nx").onclick=()=>{stopAudio();done(best>=.6,0)}},
+ yn(t){stage.innerHTML=I("Read. Yes or no?","Đọc câu. Đúng hay sai?")+'<div class="xl ctr">'+esc(t.pic)+'</div><div class="word sent">'+wordsHTML(t.q)+"</div>"+VI(t.vi)+'<div class="row"><button class="btn spk" id="rep">🔊 Again · Nghe lại</button></div><div class="opts"><button class="opt" data-a="1"><span class="ow">✔ Yes</span><small>Đúng</small></button><button class="opt" data-a="0"><span class="ow">✘ No</span><small>Sai</small></button></div>';
+   $("#rep").onclick=()=>say(t.q);setTimeout(()=>say(t.q),350);let miss=0;
+   stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(+b.dataset.a===t.a){b.classList.add("right");beep(1);stage.querySelectorAll(".opt").forEach(x=>x.disabled=true);done(miss===0,900)}else{b.classList.add("wrong");b.disabled=true;beep(0);miss++}})},
+ gap(t){const s=t.s,ws=s.l[t.li][0].split(" ");
+   const lineHTML=(fill)=>ws.map((w,i)=>i===t.wi?'<span class="gapw'+(fill?" f":"")+'">'+(fill?esc(w):"_____")+"</span>":esc(w)).join(" ");
+   stage.innerHTML=I("Read the story. Choose the missing word.","Đọc đoạn văn, chọn từ còn thiếu")+'<div class="story">'+s.l.map((x,i)=>'<p class="ln'+(i===t.li?" hl":"")+'">'+(i===t.li?'<span id="gl">'+lineHTML(0)+"</span>":esc(x[0]))+"</p>").join("")+"</div>"+VI(s.l[t.li][1])+
+   '<div class="opts txt">'+t.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="ow">'+esc(o)+"</span></button>").join("")+"</div>";
+   let miss=0;stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=t.opts[b.dataset.i];
+     if(o===t.ans){b.classList.add("right");beep(1);$("#gl").innerHTML=lineHTML(1);stage.querySelectorAll(".opt").forEach(x=>x.disabled=true);say(s.l[t.li][0]);done(miss===0,2600)}
+     else{b.classList.add("wrong");b.disabled=true;beep(0);miss++}})},
+ memo(t){const cards=shuf(t.ws.flatMap((e,i)=>[{i,p:1,s:e.p,w:e.w},{i,p:0,s:e.w,w:e.w}]));
+   stage.innerHTML=I("Find the pairs. Round "+t.r+" of 2.","Ván "+t.r+"/2 · Lật 2 thẻ, tìm hình và chữ giống nhau")+H("Turn a word card and say it.","Lật thẻ chữ, máy đọc to, Cam đọc theo nhé")+'<div class="memo">'+cards.map((c,k)=>'<button class="mc" data-k="'+k+'" aria-label="Thẻ '+(k+1)+'"><span class="'+(c.p?"emo":"ow")+'">'+esc(c.s)+"</span></button>").join("")+'</div><p class="ctr" id="mtries"></p>';
+   const bs=stage.querySelectorAll(".mc");let open=[],found=0,flips=0,busy=false;
+   bs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k,c=cards[k];if(busy||b.classList.contains("up"))return;b.classList.add("up");say(c.w,!c.p);open.push(k);
+     if(open.length===2){flips++;$("#mtries").textContent="Turns · Số lượt: "+flips;const[a,z]=open.map(x=>cards[x]);open=[];
+       if(a.i===z.i){bs.forEach((x,j)=>{if(cards[j].i===a.i)x.classList.add("got")});beep(1);found++;if(!run)return;run.stars++;fly("⭐");
+         if(found===t.ws.length){setTimeout(()=>say("Super! You found them all!"),900);done(false,2400)}}
+       else{busy=true;setTimeout(()=>{bs.forEach(x=>{if(!x.classList.contains("got"))x.classList.remove("up")});busy=false},1300)}}})}
+};
+function finish(){const td=today(),r=run;run=null;td.done[r.k]=1;td.stars+=r.stars;st.stars+=r.stars;
+  st.mins[dkey()]=(st.mins[dkey()]||0)+Math.min(20,(Date.now()-r.t0)/60000);
+  let sk=null;if(td.done.every(Boolean)&&!st.dd.includes(td.n)){st.dd.push(td.n);st.day=st.dd.length;if(!st.days.includes(dkey()))st.days.push(dkey());if(!st.studied.includes(td.unit))st.studied.push(td.unit);sk=STK[(td.n-1)%STK.length];st.stk.push({e:sk,d:dkey(),u:td.unit,n:td.n})}
+  save();$("#pbar").style.width="100%";
+  const nl=r.k+1<NS&&ST[r.k+1].lv>ST[r.k].lv?ST[r.k+1].lv:0;
+  $("#popc").innerHTML='<div class="xl">'+(sk||(nl?"🚀":"🌟"))+"</div><h2>Great job, Cam Cam!</h2><p class=\"vi2\">Giỏi quá, Cam Cam!</p><p>Con được <b>"+r.stars+" ⭐</b> ở trạm “"+esc(ST[r.k].e)+" · "+esc(ST[r.k].n)+"”.</p>"+
+    (sk?"<p><b>Day "+td.n+" complete!</b> · Hoàn thành Day "+td.n+"! Cam nhận được hình dán mới. Muốn học tiếp thì bấm Day "+nextDay()+" nhé!</p>":
+     nl?'<p class="lvup lv'+nl+'"><b>Level up!</b> · Lên cấp!<br>Level '+nl+": "+esc(LV[nl][0])+" · "+esc(LV[nl][1])+"</p>":'<p><b>Next island!</b> · Hòn đảo tiếp theo đang chờ Cam đó!</p>')+
+    '<button class="btn go" id="ok">Back to the map · Về bản đồ</button>';
+  $("#pop").hidden=false;say(sk?"Great job, Cam Cam! See you tomorrow!":nl?"Level up! Now, "+LV[nl][0].toLowerCase()+"!":"Well done, Cam Cam!");
+  $("#ok").onclick=()=>{$("#pop").hidden=true;if(sk){st.cur=nextDay();save()}home()};$("#ok").focus()}
+
+/* ---------- screens ---------- */
+function home(){stopAudio();bee=null;const td=today(),u=U[td.unit],nx=td.done.findIndex(x=>!x),fin=nx<0;
+  const dn=td.n;
+  $("#dPick").textContent="📅 Day "+dn+" · Choose a Day · Chọn Day";$("#dPrev").disabled=dn<=1;
+  $("#dPrev").onclick=()=>{if(dn>1){st.cur=dn-1;st.pg=null;save();home()}};$("#dNext").onclick=()=>{st.cur=dn+1;st.pg=null;save();home()};
+  $("#dPick").onclick=dayPicker;$("#hday").textContent="Day "+dn;$("#hstar").textContent="⭐ "+st.stars;
+  const c0=Math.floor((dn-1)/30)*30,dl=$("#days");$("#chT").textContent="🏆 30-day challenge · Thử thách 30 ngày"+(c0?" · vòng "+(c0/30+1):"");$("#chN").textContent="Đã xong "+st.dd.filter(n=>n>c0&&n<=c0+30).length+"/30 · Chạm Day bất kỳ để học";
+  const pg=st.pg!=null?st.pg:c0;dl.innerHTML=(pg>0?'<button class="dy nav" data-pg="'+(pg-30)+'"><b>◀</b>Day '+(pg-29)+"–"+pg+"</button>":"")+Array.from({length:30},(_,i)=>{const n=pg+i+1,ok=st.dd.includes(n),cur=n===dn,sk=stkOf(n),pr=st.dp[n]?st.dp[n].done.filter(Boolean).length:0;return '<button class="dy'+(ok?" ok":"")+(cur?" now":"")+'" data-n="'+n+'" aria-label="Day '+n+'"><b>'+(ok?esc(sk?sk.e:"⭐"):cur?"▶":pr?pr+"/7":"·")+"</b>Day "+n+"</button>"}).join("")+'<button class="dy nav" data-pg="'+(pg+30)+'"><b>▶</b>Day '+(pg+31)+"–"+(pg+60)+"</button>";
+  dl.querySelectorAll("[data-n]").forEach(x=>x.onclick=()=>{st.cur=+x.dataset.n;save();home()});dl.querySelectorAll("[data-pg]").forEach(x=>x.onclick=()=>{st.pg=+x.dataset.pg;home()});
+  const cu=dl.querySelector(".now");if(cu)dl.scrollLeft=Math.max(0,cu.offsetLeft-dl.clientWidth/2);
+  $("#hunit").innerHTML=esc(u.ic)+" Day "+td.n+" · Topic · Chủ đề: <b>"+esc(u.n)+"</b> · "+esc(u.vi);
+  $("#lvs").innerHTML=[1,2,3].map(l=>{const ks=ST.map((s,i)=>s.lv===l?i:-1).filter(i=>i>=0),d=ks.filter(i=>td.done[i]).length;return '<span class="lvc lv'+l+(d===ks.length?" full":"")+'">Level '+l+" · "+esc(LV[l][0])+" · "+esc(LV[l][1])+" <b>"+d+"/"+ks.length+"</b></span>"}).join('<span class="arr">→</span>');
+  const pts=POS.map(([x,y])=>x+","+(y*1.4)).join(" ");
+  $("#map").innerHTML='<svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+" 50,"+(91*1.4)+'" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="deco" style="left:4%;top:20%">🌴</span><span class="deco" style="right:4%;top:40%">🐠</span><span class="deco" style="left:6%;top:90%">🐚</span>'+
+    ST.map((s,i)=>'<button class="stone lv'+s.lv+(td.done[i]?" done":"")+(i===nx?" next":"")+'" data-k="'+i+'" style="left:'+POS[i][0]+"%;top:"+POS[i][1]+'%"><span class="si">'+s.ic+'</span><span class="sn">'+(i+1)+". "+esc(s.e)+'</span><span class="sv">'+esc(s.n)+"</span>"+(td.done[i]?'<span class="ck">★</span>':"")+"</button>").join("")+'<span class="gift">'+(fin?esc(st.stk.length?st.stk[st.stk.length-1].e:"🎁"):"🎁")+"</span>";
+  $("#map").querySelectorAll(".stone").forEach(b=>b.onclick=()=>startStation(+b.dataset.k));
+  $("#start").textContent=fin?"▶ Day "+nextDay()+" · Học Day tiếp theo":(td.done.some(Boolean)?"▶ Next island · Học tiếp trạm "+(nx+1):"▶ Let's start! · Bắt đầu học");
+  $("#start").onclick=()=>{if(fin){st.cur=nextDay();save();home()}else startStation(nx)};
+  $("#htip").textContent=fin?"Day "+td.n+" done! · Cam đã xong Day "+td.n+". Chạm Day khác ở trên để học tiếp hoặc ôn lại nhé!":"Tap the jumping island! · Cam ơi, bấm vào hòn đảo đang nhảy để học nhé!";
+  const m=Math.round(st.mins[dkey()]||0);
+  $("#hstats").innerHTML='<span class="chip">🔥 '+streak()+' ngày liên tục</span><span class="chip">⏱️ Hôm nay '+m+' phút</span><span class="chip">🏅 '+st.stk.length+" hình dán</span>";
+  show("home")}
+function dayPicker(){const cur=st.cur||1,max=Math.max(60,Math.ceil((cur+1)/12)*12);
+  $("#popc").innerHTML='<h2>Choose a Day</h2><p class="vi2">Cam chọn Day muốn học nhé!</p><div class="dgrid">'+Array.from({length:max},(_,i)=>{const n=i+1,u=U[st.dp&&st.dp[n]?st.dp[n].unit:(n-1)%U.length],ok=st.dd.includes(n);return '<button class="dg'+(ok?" ok":"")+(n===cur?" now":"")+'" data-n="'+n+'"><b>'+(ok?"✅":esc(u.ic))+"</b>Day "+n+"<small>"+esc(u.vi)+"</small></button>"}).join("")+'</div><button class="btn" id="dClose">Close · Đóng</button>';
+  $("#pop").hidden=false;$("#popc").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{st.cur=+b.dataset.n;st.pg=null;save();$("#pop").hidden=true;home()});
+  $("#dClose").onclick=()=>{$("#pop").hidden=true};const c=$("#popc").querySelector(".now");if(c)c.scrollIntoView({block:"center"})}
+function album(){$("#alb").innerHTML=st.stk.length?st.stk.map((s,i)=>"<div><b>"+esc(s.e)+"</b>Day "+(s.n||i+1)+"<br>"+esc(U[s.u]?U[s.u].n:"")+"</div>").join(""):H("Finish all 7 islands to get a sticker!","Học xong cả 7 trạm trong một ngày để nhận hình dán đầu tiên!");show("album")}
+function devStatus(){const e=$("#devst");if(!e)return;$("#voiceL").hidden=!T;
+  e.innerHTML=(useT()?"Giọng đọc: giọng tự nhiên của Claude.":"Giọng đọc: giọng có sẵn của trình duyệt (nghe rõ nhất trên Chrome, Edge, Safari).")+"<br>"+(D?"Chấm phát âm tự động: <b>đang bật</b>. Lần đầu bấm 🎤, trình duyệt sẽ hỏi quyền dùng micro, ba mẹ bấm Cho phép.":"Chấm phát âm tự động: <b>chưa có trên thiết bị này</b>. Cam sẽ bấm “I said it! · Con đã nói rồi”. Muốn máy tự chấm, mở trang bằng Chrome hoặc Edge trên máy tính / Android, hoặc trong app Claude trên máy tính.")}
+function parent(){const td=today();
+  const m=Math.round(st.mins[dkey()]||0);$("#pstats").innerHTML='<span class="chip">🔥 '+streak()+' ngày liên tục</span><span class="chip">📅 Đã xong '+st.dd.length+' Day</span><span class="chip">⭐ '+st.stars+' sao</span><span class="chip">⏱️ Hôm nay '+m+" phút</span>";
+  $("#selU").innerHTML=U.map((u,i)=>'<option value="'+i+'"'+(i===td.unit?" selected":"")+">"+(i+1)+". "+esc(u.n)+" – "+esc(u.vi)+(st.studied.includes(i)?" ✓":"")+"</option>").join("");
+  $("#rate").value=st.rate;$("#rateo").textContent=st.rate.toFixed(2)+"×";$("#voice").value=st.voice;$("#eng").value=st.eng==="device"?"device":"auto";$("#viOn").checked=st.vi;
+  $("#tw").innerHTML=U[td.unit].w.map(w=>'<button data-s="'+esc(w[0])+'">'+esc(w[1])+" "+esc(w[0])+" – "+esc(w[2])+"</button>").join("");
+  const wk=Object.entries(st.weak).filter(([w,c])=>c>0&&W[w]).sort((a,b)=>b[1]-a[1]);
+  $("#weak").innerHTML=wk.length?wk.map(([w])=>'<button data-s="'+esc(w)+'">'+esc(W[w].p)+" "+esc(w)+" – "+esc(W[w].v)+"</button>").join(""):'<p class="hint">Chưa có từ nào. Cam đang làm rất tốt!</p>';
+  $("#rst").textContent="Xoá toàn bộ tiến độ";$("#rst").dataset.c="";devStatus();show("parent")}
+$("#parent").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)say(b.dataset.s)});
+$("#selU").onchange=e=>{const td=today();td.unit=+e.target.value;td.done=Array(NS).fill(0);save()};
+$("#rate").oninput=e=>{st.rate=+e.target.value;$("#rateo").textContent=st.rate.toFixed(2)+"×";save()};
+$("#eng").onchange=e=>{st.eng=e.target.value;save();devStatus()};
+function soundHelp(){unlock();
+  $("#popc").innerHTML='<h2>🔈 Sound check · Kiểm tra âm thanh</h2><p class="vi2">Bấm từng nút. Nút nào Cam nghe được thì app sẽ dùng giọng đó.</p>'+
+   '<div class="row" style="flex-direction:column;gap:10px">'+(T?'<button class="btn spk" id="sh1">🔊 Giọng 1 · Claude</button>':'')+'<button class="btn spk" id="sh2">🔊 Giọng '+(T?'2':'1')+' · Giọng của máy</button></div>'+
+   '<div class="hint" style="text-align:left;margin-top:12px"><b>Vẫn không nghe?</b><br>• Tăng âm lượng, tháo/kết nối lại tai nghe Bluetooth.<br>• iPad/iPhone: tắt <b>chế độ Im lặng</b> (gạt công tắc bên hông hoặc kéo Trung tâm điều khiển, tắt biểu tượng 🔔 gạch chéo).<br>• Mở link bằng <b>Safari</b> (iPad) hoặc <b>Chrome</b> (Android/máy tính), không mở trong Zalo.<br>• Tải lại trang rồi bấm vào màn hình một lần trước khi học.</div>'+
+   '<button class="btn" id="shOk" style="margin-top:12px">Close · Đóng</button>';
+  $("#pop").hidden=false;
+  if(T)$("#sh1").onclick=()=>{st.eng="auto";tFail=0;save();say("Hello Cam Cam! Can you hear me?")};
+  $("#sh2").onclick=()=>{st.eng="device";save();say("Hello Cam Cam! Can you hear me?")};
+  $("#shOk").onclick=()=>{$("#pop").hidden=true}}
+$("#sndHelp").onclick=soundHelp;
+$("#voice").onchange=e=>{st.voice=e.target.value;save()};
+$("#viOn").onchange=e=>{st.vi=e.target.checked;save()};
+$("#test").onclick=()=>say("Hello Cam Cam! Let's learn English together.");
+$("#rst").onclick=e=>{const b=e.target;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Bấm lần nữa để xoá hẳn";return}
+  st={day:0,stars:0,stk:[],days:[],weak:{},studied:[],rate:0.85,voice:"airy",today:null,mins:{},vi:true,dd:[],dp:{},cur:0};save();home()};
+$("#back").onclick=()=>{try{D&&mic.state&&D.stop()}catch(e){}mic={};run=null;home()};
+document.querySelectorAll("[data-home]").forEach(b=>b.onclick=home);
+$("#toAlb").onclick=album;
+{const b=$("#toPar");let h;const end=()=>{clearTimeout(h);b.classList.remove("ing")};
+  b.addEventListener("pointerdown",()=>{b.classList.add("ing");h=setTimeout(()=>{end();parent()},1500)});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,end));
+  b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();parent()}});
+  b.addEventListener("contextmenu",e=>e.preventDefault())}
+/* ---------- Spelling Bee: the two word lists Cam's family uploaded, practised in full every day ---------- */
+const SB=[
+{id:"g12",t:"Grades 1 & 2",v:"Danh sách Lớp 1 & 2",w:[
+["cat","🐱","a small furry pet that says \"meow\"","The cat is sleeping on the sofa.","con mèo"],
+["dog","🐶","a pet animal that barks","My dog likes to run.","con chó"],
+["sun","☀️","the star that gives us light and heat","The sun is hot.","mặt trời"],
+["hat","👒","something you wear on your head","He wears a black hat.","cái mũ"],
+["red","🔴","a colour like a ripe tomato","She has a red dress.","màu đỏ"],
+["bed","🛏️","a piece of furniture you sleep on","I go to bed at nine.","cái giường"],
+["pen","🖊️","a thing you write with, using ink","Write your name with a pen.","bút mực"],
+["box","📦","a container with straight sides","The toys are in a box.","cái hộp"],
+["egg","🥚","an oval food that comes from a chicken","I have an egg for breakfast.","quả trứng"],
+["bus","🚌","a large vehicle that carries many people","I go to school by bus.","xe buýt"],
+["cow","🐄","a farm animal that gives milk","The cow eats grass.","con bò"],
+["leg","🦵","the part of the body you walk with","My leg hurts.","cái chân"],
+["book","📖","pages with words that you read","I read a book every night.","quyển sách"],
+["fish","🐟","an animal that lives and swims in water","The fish is orange.","con cá"],
+["bird","🐦","an animal with wings and feathers","A bird is in the tree.","con chim"],
+["cake","🎂","a sweet food baked in an oven","We eat cake on my birthday.","bánh ngọt"],
+["duck","🦆","a bird that swims and says \"quack\"","The duck is swimming in the water.","con vịt"],
+["frog","🐸","a small animal that can jump and usually lives near water","The frog sits on a leaf.","con ếch"],
+["milk","🥛","a white drink from cows","I drink milk every day.","sữa"],
+["tree","🌳","a tall plant with a trunk and leaves","A bird is in the tree.","cái cây"],
+["door","🚪","something you open to go in or out","Close the door, please.","cửa ra vào"],
+["hand","✋","the part of the body at the end of your arm","Wave your hand.","bàn tay"],
+["nose","👃","the part of the face you smell with","I have a small nose.","cái mũi"],
+["kite","🪁","a toy that flies in the wind on a string","The kite is high in the sky.","cái diều"],
+["apple","🍎","a round red or green fruit","I eat an apple every day.","quả táo"],
+["house","🏠","a building where people live","We live in a big house.","ngôi nhà"],
+["water","💧","a liquid without colour, smell or taste that falls as rain, is in lakes, rivers and seas, and is used for drinking, washing, etc.","I drink water.","nước"],
+["happy","😊","feeling pleased","The children are happy.","vui vẻ"],
+["green","🟢","a colour like fresh grass","The frog is green.","màu xanh lá"],
+["horse","🐴","a large farm animal with four legs that people can ride","The horse is running.","con ngựa"],
+["chair","🪑","a seat for one person","Sit on the chair.","cái ghế"],
+["sheep","🐑","a farm animal with thick wool","The sheep is white.","con cừu"],
+["snake","🐍","a long animal with no legs","The snake is yellow.","con rắn"],
+["table","🍽️","a piece of furniture with a flat top","The food is on the table.","cái bàn"],
+["tiger","🐯","a big wild cat with stripes","The tiger is orange and black.","con hổ"],
+["clock","🕐","a thing that shows the time","The clock is on the wall.","đồng hồ"],
+["banana","🍌","a long yellow fruit","The monkey eats a banana.","quả chuối"],
+["school","🏫","a place where children learn","I go to school.","trường học"],
+["friend","🧑‍🤝‍🧑","a person you like and know well","Tom is my friend.","bạn bè"],
+["flower","🌸","the coloured part of a plant","The flower is white.","bông hoa"],
+["sister","👧","a girl with the same parents as you","My sister is nine.","chị / em gái"],
+["monkey","🐵","an animal with a long tail that climbs trees","The monkey eats a banana.","con khỉ"],
+["garden","🏡","an area with plants outside a house","We play in the garden.","khu vườn"],
+["yellow","🟡","a colour like a ripe banana","The banana is yellow.","màu vàng"],
+["chicken","🐔","a farm bird that lays eggs and provides meat","We eat chicken for dinner.","con gà"],
+["brother","👦","a boy with the same parents as you","My brother is eight.","anh / em trai"],
+["kitchen","🍳","a room where you cook","Mum is in the kitchen.","nhà bếp"],
+["giraffe","🦒","a very tall animal with a long neck","The giraffe is tall.","hươu cao cổ"],
+["teacher","🧑‍🏫","a person who helps you learn","My teacher is nice.","giáo viên"],
+["morning","🌅","the early part of the day","I get up in the morning.","buổi sáng"]]},
+{id:"fin",t:"Final Round",v:"Vòng chung kết",w:[
+["eye","👁️","You see with it.","I have two brown eyes.","con mắt"],
+["bye","👋","You say it when you go away.","Bye! See you tomorrow.","tạm biệt"],
+["pie","🥧","A food with a crust and fruit or meat inside.","I like apple pie.","bánh nướng có nhân"],
+["two","2️⃣","The number 2.","I have two cats.","số hai"],
+["zoo","🦁","A place where you see animals.","We see a tiger at the zoo.","sở thú"],
+["toy","🧸","Something a child plays with.","This robot is my new toy.","đồ chơi"],
+["goat","🐐","A farm animal with horns that can climb hills.","The goat is on the rock.","con dê"],
+["lime","🍋‍🟩","A small green fruit that tastes sour.","I put lime in my drink.","quả chanh xanh"],
+["hair","💇","It grows on your head.","She has long hair.","tóc"],
+["door","🚪","You open it to go into a room.","Please close the door.","cửa ra vào"],
+["kite","🪁","A toy that flies in the wind.","The kite is red and yellow.","cái diều"],
+["tail","🐕","The part at the back of an animal.","The dog has a long tail.","cái đuôi"],
+["ship","🚢","A big boat.","The ship is on the sea.","tàu thuỷ"],
+["sheep","🐑","A farm animal with soft white wool.","Two sheep are in the field.","con cừu"],
+["young","👶","Not old.","The young girl is five.","trẻ, nhỏ tuổi"],
+["juice","🧃","A drink from fruit.","I drink orange juice.","nước ép"],
+["beach","🏖️","A sandy place next to the sea.","We play on the beach.","bãi biển"],
+["scary","👻","Making you feel afraid.","The monster is scary.","đáng sợ"],
+["radio","📻","A machine that you listen to music or news on.","I listen to the radio in the kitchen.","cái đài"],
+["piano","🎹","A big musical instrument with black and white keys.","She plays the piano at school.","đàn pi-a-nô"],
+["lorry","🚚","A big truck that carries things.","The lorry is next to the bus.","xe tải"],
+["purple","🟣","The colour of grapes.","She has a purple bag.","màu tím"],
+["jacket","🧥","A short coat.","Put on your jacket.","áo khoác"],
+["camera","📷","A machine that you use to take photos.","He takes a photo with his camera.","máy ảnh"],
+["burger","🍔","A round sandwich with meat inside.","I eat a burger for lunch.","bánh hăm-bơ-gơ"],
+["crayon","🖍️","A colour pencil made of soft wax.","I draw a sun with a yellow crayon.","bút sáp màu"],
+["hockey","🏑","A game where players hit a small ball with a curved stick.","We play hockey on the grass.","khúc côn cầu"],
+["shorts","🩳","Short trousers that end above the knee.","He wears blue shorts at the beach.","quần soóc"],
+["potato","🥔","A round vegetable that grows in the ground.","I like potato with fish.","khoai tây"],
+["picture","🖼️","A drawing or photo.","There is a picture on the wall.","bức tranh, bức ảnh"],
+["evening","🌆","The time after afternoon, before night.","We eat dinner in the evening.","buổi tối"],
+["English","🇬🇧","The language of England.","I study English at school.","tiếng Anh"],
+["balloon","🎈","A rubber toy filled with air.","The balloon is yellow.","bóng bay"],
+["sixteen","🔢","The number 16.","My brother is sixteen.","số mười sáu"],
+["fifteen","🔢","The number 15.","There are fifteen books here.","số mười lăm"],
+["monster","👾","A big, scary make-believe animal.","The monster has big eyes.","quái vật"],
+["lemonade","🍋","A sweet drink made with lemons.","I want a glass of lemonade.","nước chanh"],
+["eighteen","🔢","The number 18.","She has eighteen stickers.","số mười tám"],
+["keyboard","⌨️","The keys you press on a computer.","I type on the keyboard.","bàn phím"],
+["baseball","⚾","A game where you hit a ball with a bat.","We play baseball at the beach.","bóng chày"],
+["computer","💻","A machine you use to type and play games.","I use the computer at school.","máy tính"],
+["cupboard","🗄️","A place in the kitchen for plates and food.","The cups are in the cupboard.","tủ bếp"],
+["bookcase","📚","Furniture with shelves for books.","The books are in the bookcase.","tủ sách"],
+["badminton","🏸","A game where you hit a small bird-like ball over a net.","We play badminton on the beach.","cầu lông"],
+["chocolate","🍫","A sweet brown food.","I like chocolate cake.","sô-cô-la"],
+["jellyfish","🪼","A soft sea animal that can sting.","I see a jellyfish in the sea.","con sứa"],
+["motorbike","🏍️","A bike with an engine.","He rides a motorbike.","xe máy"],
+["skateboard","🛹","A board with wheels that you stand on.","He rides his skateboard in the park.","ván trượt"],
+["playground","🛝","A place outside where children play.","We run in the playground.","sân chơi"],
+["helicopter","🚁","An aircraft with a big fan on top.","The helicopter is in the sky.","trực thăng"]]}
+];
+/* Rules followed (UKA Spelling Bee Championship, Season 2):
+   Division A: picture + hear the word. Division B: hear the word; may ask repetition, definition, part of speech, example sentence.
+   30 seconds from the start signal, requests included. Spell letter by letter; may restart from the beginning but never change a letter already said.
+   Rounds: 1 Warm-up (no elimination), 2 Elimination, 3 Challenge, 4 Semi-final, 5 Championship; same letter count within a round; then a Championship Word. */
+const KEYS=["qwertyuiop","asdfghjkl","zxcvbnm"];
+const WPOS={red:"adjective",green:"adjective",yellow:"adjective",purple:"adjective",happy:"adjective",young:"adjective",scary:"adjective",two:"number",fifteen:"number",sixteen:"number",eighteen:"number",bye:"exclamation"};
+const posOf=w=>WPOS[w.toLowerCase()]||"noun";
+const POSVI={noun:"danh từ",adjective:"tính từ",number:"số từ",exclamation:"thán từ"};
+const ROUNDS=[{e:"Round 1 – Warm-up",v:"Vòng 1 – Khởi động",el:0,len:[3],n:3},{e:"Round 2 – Elimination",v:"Vòng 2 – Loại trực tiếp",el:1,len:[4],n:1},{e:"Round 3 – Challenge",v:"Vòng 3 – Thử thách",el:1,len:[5,6],n:1},{e:"Round 4 – Semi-final",v:"Vòng 4 – Bán kết",el:1,len:[7,8],n:1},{e:"Round 5 – Championship",v:"Vòng 5 – Chung kết",el:1,len:[9,10],n:1}];
+let bee=null;
+const blank=(ex,w)=>ex.replace(new RegExp("\\b"+w+"\\w*","gi"),"_____");
+const spellOut=w=>w.toUpperCase().split("").join(", ")+". "+w+".";
+const ALLW=(()=>{const seen={},out=[];SB.forEach((l,li)=>l.w.forEach((w,wi)=>{const k=w[0].toLowerCase();if(!seen[k]){seen[k]=1;out.push([li,wi])}}));return out})();
+const wOf=([li,wi])=>SB[li].w[wi];
+function beeDay(k=dkey()){st.bee=st.bee||{};return st.bee[k]=st.bee[k]||{}}
+function beeRec(L){const d=beeDay();return d[L]=d[L]||{i:0,ok:0,bad:[],done:0}}
+function beeStreak(){const full=k=>st.bee&&st.bee[k]&&SB.every(l=>st.bee[k][l.id]&&st.bee[k][l.id].done);const d=new Date();if(!full(dkey(d)))d.setDate(d.getDate()-1);let n=0;while(full(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function tricky(){st.beeWeak=st.beeWeak||{};const out=[];SB.forEach((l,li)=>l.w.forEach((w,wi)=>{if(st.beeWeak[l.id+":"+w[0]]>0)out.push([li,wi])}));return out}
+function stopBee(){if(bee&&bee.iv){clearInterval(bee.iv);bee.iv=null}}
+function beeHome(){stopAudio();stopBee();bee=null;const k=dkey(),d=(st.bee&&st.bee[k])||{},both=SB.every(l=>d[l.id]&&d[l.id].done),tk=tricky();
+  if(!st.beeDiv)st.beeDiv="A";if(st.beeTimer===undefined)st.beeTimer=true;
+  if(st.bee){const keep=Object.keys(st.bee).sort().slice(-60);Object.keys(st.bee).forEach(x=>{if(!keep.includes(x))delete st.bee[x]})}
+  $("#beeBody").innerHTML='<div class="phead"><button class="btn" id="bMap" aria-label="Về bản đồ">⟵</button><h2>🐝 Spelling Bee <small class="vi2">· Luyện đánh vần</small></h2></div>'+I("Spell all the words every day!","Mỗi ngày Cam tập đánh vần hết cả 2 danh sách nhé!")+
+   '<div class="sec"><h3>Division · Bảng thi</h3><div class="seg"><button data-div="A" class="'+(st.beeDiv==="A"?"on":"")+'">Bảng A<small>Có hình + nghe từ</small></button><button data-div="B" class="'+(st.beeDiv==="B"?"on":"")+'">Bảng B<small>Chỉ nghe từ, được hỏi thêm</small></button></div>'+
+   '<label class="chk"><input type="checkbox" id="bTimer"'+(st.beeTimer?" checked":"")+'> ⏱️ Giới hạn 30 giây mỗi từ (như thi thật)</label></div>'+
+   '<div class="stats"><span class="chip">🐝 '+beeStreak()+' ngày tập đủ liên tục</span><span class="chip">'+(both?"🏆 Hôm nay đã tập đủ 100 từ!":"📅 Hôm nay: "+SB.reduce((a,l)=>a+(d[l.id]?d[l.id].i:0),0)+"/100 từ")+"</span>"+(st.beeBest?'<span class="chip">🥇 Thi thử tốt nhất: '+esc(st.beeBest)+"</span>":"")+"</div>"+
+   '<div class="sec beec contest"><h3>🏆 Mock contest <small class="vi2">· Thi thử theo thể lệ</small></h3><p>5 vòng: Khởi động (không loại) → Loại trực tiếp → Thử thách → Bán kết → Chung kết, rồi <b>Championship Word</b>. Từ vòng 2, sai một từ là bị loại.</p><div class="row"><button class="btn go" id="bContest">🏆 Start contest · Thi thử</button></div></div>'+
+   SB.map((l,li)=>{const r=d[l.id]||{i:0,ok:0,done:0};return '<div class="sec beec"><h3>'+(r.done?"✅ ":"")+esc(l.t)+' <small class="vi2">· '+esc(l.v)+" · "+l.w.length+' từ</small></h3><div class="bar"><i style="width:'+(r.i/l.w.length*100)+'%"></i></div><p>Hôm nay: <b>'+r.i+"/"+l.w.length+"</b> từ"+(r.i?" · đúng ngay "+r.ok+" từ":"")+'</p><div class="row"><button class="btn go bgo" data-l="'+li+'">'+(r.done?"🔁 Spell again · Tập lại":r.i?"▶ Continue · Tập tiếp từ "+(r.i+1):"🐝 Spell all · Đánh vần cả "+l.w.length+" từ")+'</button><button class="btn spk" data-learn="'+li+'">📖 Learn · Học từ</button></div></div>'}).join("")+
+   '<div class="sec"><h3>Tricky words <small class="vi2">· Từ Cam hay sai</small></h3>'+(tk.length?'<div class="words">'+tk.map(x=>'<button data-say="'+esc(wOf(x)[0])+'">'+esc(wOf(x)[1])+" "+esc(wOf(x)[0])+"</button>").join("")+'</div><div class="row"><button class="btn spk" id="bTk">🎯 Practise tricky words · Luyện lại '+tk.length+" từ</button></div>":H("No tricky words yet!","Chưa có từ nào sai. Giỏi lắm!"))+"</div>"+
+   '<div class="sec"><h3>Rules · Thể lệ khi thi</h3><ul><li><b>Bảng A:</b> nhìn hình và nghe MC đọc từ. <b>Bảng B:</b> chỉ nghe từ, được xin nhắc lại, định nghĩa, từ loại hoặc câu ví dụ.</li><li>Có <b>30 giây</b> từ hiệu lệnh bắt đầu. Thời gian hỏi thêm cũng tính vào 30 giây.</li><li><b>Đọc từ → đánh vần từng chữ cái → đọc lại từ.</b> Ví dụ: “cat – c, a, t – cat”.</li><li>Được <b>đánh vần lại từ đầu</b>, nhưng <b>không được sửa</b> chữ cái đã nói. Vì vậy bàn phím không có nút xoá, chỉ có nút “Đánh vần lại”.</li><li>Sai, thiếu, thừa chữ hoặc hết giờ là sai. Phát âm chưa chuẩn hoặc quên đọc lại từ thì vẫn đúng nếu đánh vần đúng.</li></ul></div>';
+  $("#beeBody").querySelectorAll("[data-div]").forEach(b=>b.onclick=()=>{st.beeDiv=b.dataset.div;save();beeHome()});
+  $("#bTimer").onchange=e=>{st.beeTimer=e.target.checked;save()};
+  $("#beeBody").querySelectorAll(".bgo").forEach(b=>b.onclick=()=>beeStart(+b.dataset.l,"test"));
+  $("#beeBody").querySelectorAll("[data-learn]").forEach(b=>b.onclick=()=>beeStart(+b.dataset.learn,"learn"));
+  $("#bContest").onclick=contestStart;
+  const t=$("#bTk");if(t)t.onclick=()=>beeStart(-1,"tricky");$("#bMap").onclick=()=>{stopBee();home()};
+  show("bee")}
+function beeStart(li,mode){let items;
+  if(mode==="tricky")items=shuf(tricky());else items=SB[li].w.map((_,wi)=>[li,wi]);
+  if(!items.length)return beeHome();
+  let i=0;if(mode==="test"){const r=beeRec(SB[li].id);if(r.done){r.i=0;r.ok=0;r.bad=[];r.done=0;save()}i=r.i}
+  bee={li,mode,items,i};mode==="learn"?beeLearn():practiceWord()}
+function headHTML(title,sub,chip,pct,w){return '<div class="phead"><button class="btn" id="bBack" aria-label="Về Spelling Bee">⟵</button><h2>🐝 '+esc(title)+' <small class="vi2">· '+esc(sub)+'</small></h2><span class="chip">'+esc(chip)+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>'+(w?'<p class="hint">'+w.length+"-letter word · từ "+w.length+" chữ cái · Bảng "+st.beeDiv+"</p>":"")}
+function beeLearn(){const b=bee,[w,pic,def,ex,vi]=wOf(b.items[b.i]);
+  $("#beeBody").innerHTML=headHTML(SB[b.li].t,"Learn · Học từ",(b.i+1)+"/"+b.items.length,b.i/b.items.length*100,w)+'<div class="card"><div class="xl">'+esc(pic)+'</div><div class="word">'+esc(w)+'</div><div class="vi">🇻🇳 '+esc(vi)+' · <i>'+esc(posOf(w))+" ("+esc(POSVI[posOf(w)])+')</i></div><p class="def">📖 '+esc(def)+'</p><p class="def">💬 '+esc(ex)+'</p></div><div class="row"><button class="btn spk" id="bW">🔊 Word · Nghe từ</button><button class="btn spk" id="bSp">🔤 Spell · Nghe đánh vần</button><button class="btn spk" id="bEx">💬 Sentence · Nghe câu</button></div><div class="row"><button class="btn" id="bPrev"'+(b.i?"":" disabled")+'>⟵ Back</button><button class="btn go" id="bNext" style="width:auto;flex:1">Next · Tiếp ➜</button></div>';
+  $("#bW").onclick=()=>say(w);$("#bSp").onclick=()=>say(w+". "+spellOut(w),true);$("#bEx").onclick=()=>say(ex);setTimeout(()=>say(w+". "+spellOut(w),true),350);
+  $("#bPrev").onclick=()=>{b.i--;beeLearn()};$("#bNext").onclick=()=>{b.i++;b.i>=b.items.length?beeHome():beeLearn()};$("#bBack").onclick=beeHome}
+/* One word, asked the way the contest asks it. done(ok, typed, timedOut) is called once. practice=true adds a retype step after a mistake. */
+function askWord(entry,head,practice,done){const b=bee,[w,pic,def,ex]=wOf(entry),B=st.beeDiv==="B";stopBee();
+  let typed="",phase="spell",fin=false,cover=()=>{},reveal=()=>{},ct=0;
+  $("#beeBody").innerHTML=head+'<div class="card"><div class="xl">'+(B?"🎧":esc(pic))+'</div><div id="bInfo"></div></div>'+
+   '<div class="row"><button class="btn spk" id="bW">🔊 Repeat · Nhắc lại</button>'+(B?'<button class="btn spk" id="bD">📖 Definition · Định nghĩa</button><button class="btn spk" id="bP">🏷️ Part of speech · Từ loại</button><button class="btn spk" id="bE">💬 Sentence · Câu ví dụ</button>':"")+"</div>"+
+   (st.beeTimer?'<div class="tbar"><i id="bTi"></i><span id="bTs">30</span></div>':"")+
+   '<p class="pr" id="bAsk">🗣️ Say the word → spell → say it again<br><span class="vi2">Đọc từ → đánh vần từng chữ → đọc lại từ</span></p><div class="typed" id="bT" aria-live="polite"></div><div class="fb" id="bFb"></div>'+
+   '<div class="kb" id="bKb">'+KEYS.map(r=>'<div class="kr">'+r.split("").map(c=>'<button class="key" data-c="'+c+'">'+c+"</button>").join("")+"</div>").join("")+'<div class="kr"><button class="key wide" data-c="re">↺ Start again · Đánh vần lại</button><button class="key wide ok" data-c="ok">✔ Done · Xong</button></div></div><button class="btn go" id="bNext" hidden>Next · Tiếp ➜</button>';
+  const T=$("#bT"),fb=$("#bFb"),info=$("#bInfo"),nx=$("#bNext"),kb=$("#bKb");
+  const draw=()=>{T.innerHTML=typed?typed.split("").map(c=>"<span>"+esc(c)+"</span>").join(""):'<span class="ph">·</span>'};draw();
+  $("#bW").onclick=()=>say(w);$("#bBack").onclick=()=>{stopBee();beeHome()};
+  if(B){$("#bD").onclick=()=>{info.innerHTML='<p class="def">📖 '+esc(def)+"</p>";say(def)};$("#bP").onclick=()=>{info.innerHTML='<p class="def">🏷️ '+esc(posOf(w))+" · "+esc(POSVI[posOf(w)])+"</p>";say(posOf(w))};$("#bE").onclick=()=>{info.innerHTML='<p class="def">💬 '+esc(blank(ex,w))+"</p>";say(ex)}}
+  const finish=(ok,to)=>{if(fin)return;fin=true;stopBee();kb.hidden=true;const key=SB[entry[0]].id+":"+w;st.beeWeak=st.beeWeak||{};
+    if(ok){beep(1);st.beeWeak[key]=Math.max(0,(st.beeWeak[key]||0)-1);T.classList.add("good");T.textContent=w;fb.innerHTML='<b class="g">Correct! · Đúng rồi! ⭐</b>';say("Correct! "+spellOut(w))}
+    else{beep(0);st.beeWeak[key]=(st.beeWeak[key]||0)+2;const mine=typed;
+      fb.innerHTML=(to?'<b>⏰ Time is up! · Hết 30 giây!</b><br>':"")+(mine?'Cam đánh vần: <span class="wrongw">'+esc(mine)+"</span><br>":"")+'Đúng là: <span class="rightw">'+w.split("").map((c,i)=>'<span class="'+(mine[i]&&mine[i].toLowerCase()===c.toLowerCase()?"":"miss")+'">'+esc(c)+"</span>").join("")+"</span>";
+      say(spellOut(w),true)}
+    save();
+    if(!ok&&practice){phase="retype";typed="";draw();kb.querySelector('[data-c="ok"]').textContent="✔ Check";
+      fb.innerHTML+='<br><b>Look → cover → write</b><br><span class="vi2">Nhìn kĩ → che lại → Cam tự nhớ và gõ</span><br><button class="lnk peek" hidden>👀 Look again · Xem lại</button>';
+      const rw=fb.querySelector(".rightw"),pk=fb.querySelector(".peek"),full=rw.innerHTML;
+      cover=()=>{rw.innerHTML='<span class="cover">🙈 '+"? ".repeat(w.length)+"</span>";pk.hidden=false;kb.hidden=false};
+      reveal=ms=>{rw.innerHTML=full;kb.hidden=true;clearTimeout(ct);ct=setTimeout(cover,ms)};
+      pk.onclick=()=>{reveal(2500);say(spellOut(w),true)};reveal(4500)}
+    else{nx.hidden=false;nx.onclick=()=>done(ok,to);if(ok&&practice){const me=bee,idx=me&&me.i;setTimeout(()=>{if(bee===me&&me.i===idx&&!nx.hidden&&!$("#bee").hidden)done(ok,to)},4200)}}
+    if(phase!=="retype")nx.focus&&0;
+    bee.res=[ok,to]};
+  const check=()=>{if(phase==="retype"){if(!typed)return;if(typed.toLowerCase()===w.toLowerCase()){clearTimeout(ct);beep(1);fb.innerHTML='<b class="g">Good! Cam nhớ được rồi! · Đúng rồi!</b>';kb.hidden=true;nx.hidden=false;nx.onclick=()=>done(false,bee.res[1]);say(w+". "+spellOut(w))}else{beep(0);T.classList.remove("shake");void T.offsetWidth;T.classList.add("shake");typed="";draw();say(spellOut(w),true);reveal(3000)}return}
+    if(!typed)return;finish(typed.toLowerCase()===w.toLowerCase(),false)};
+  const press=c=>{if(fin&&phase!=="retype")return;if(c==="re"){typed="";draw()}else if(c==="ok")check();else if(typed.length<14){typed+=c;draw()}};
+  kb.querySelectorAll(".key").forEach(k=>k.onclick=()=>press(k.dataset.c));
+  bee.key=e=>{if($("#bee").hidden)return;if(!kb.hidden){if(/^[a-zA-Z]$/.test(e.key))press(e.key.toLowerCase());else if(e.key==="Enter"){e.preventDefault();press("ok")}}else if(e.key==="Enter"&&!nx.hidden){e.preventDefault();nx.click()}};
+  const p=say(w);
+  if(st.beeTimer){const me=bee;Promise.race([p,new Promise(r=>setTimeout(r,2500))]).then(()=>{if(bee!==me||fin)return;const t0=Date.now(),bar=$("#bTi"),sp=$("#bTs");beep(1);
+    me.iv=setInterval(()=>{if(bee!==me||fin){clearInterval(me.iv);return}const left=Math.max(0,30-(Date.now()-t0)/1000);if(bar)bar.style.width=(left/30*100)+"%";if(sp)sp.textContent=Math.ceil(left);if(bar)bar.classList.toggle("low",left<=10);
+      if(left<=0)finish(typed.toLowerCase()===w.toLowerCase(),typed.toLowerCase()!==w.toLowerCase())},100)})}}
+function practiceWord(){const b=bee,entry=b.items[b.i],w=wOf(entry)[0],re=entry[2];
+  askWord(entry,headHTML(b.mode==="tricky"?"Tricky words":SB[b.li].t,re?"🔁 Hỏi lại từ sai":b.mode==="tricky"?"Từ hay sai":"Spell · Đánh vần",re?"🔁 "+w.length+" chữ":(b.i+1)+"/"+b.items.length,Math.min(100,b.i/b.items.length*100),w),true,(ok)=>{
+    if(b.mode==="test"&&!re){const r=beeRec(SB[b.li].id),n=SB[b.li].w.length;if(ok)r.ok++;else if(!r.bad.includes(w))r.bad.push(w);r.i=Math.min(n,b.i+1);if(r.i>=n)r.done=1;save()}
+    if(!ok)b.items.push([entry[0],entry[1],1]);
+    b.i++;b.i>=b.items.length?beeEnd():practiceWord()})}
+document.addEventListener("keydown",e=>{if(bee&&bee.key&&!e.target.closest("select,input,textarea"))bee.key(e)});
+function beeEnd(){const b=bee;stopBee();let html;
+  if(b.mode==="test"){const l=SB[b.li],r=beeRec(l.id);st.stars+=r.ok;save();$("#hstar").textContent="⭐ "+st.stars;const other=SB.find(x=>x.id!==l.id),od=beeRec(other.id);
+    html='<div class="xl">🏆</div><h2>Great spelling, Cam Cam!</h2><p class="vi2">Cam đã tập hết '+l.w.length+" từ của “"+esc(l.t)+"”!</p><p>Đúng ngay: <b>"+r.ok+"/"+l.w.length+"</b> ⭐</p>"+(r.bad.length?"<p>Từ cần luyện thêm: "+r.bad.map(esc).join(", ")+"</p>":"<p><b>Perfect! · Không sai từ nào!</b></p>")+
+     (od.done?'<p><b>🐝 Cả 2 danh sách hôm nay đã xong!</b></p>':'<p>Tiếp theo: danh sách “'+esc(other.t)+'”.</p>')}
+  else html='<div class="xl">🌟</div><h2>Well done!</h2><p class="vi2">Giỏi lắm, Cam Cam!</p>';
+  popMsg(html,"Back · Về Spelling Bee",beeHome);say("Great spelling, Cam Cam!")}
+function popMsg(html,btn,fn,btn2,fn2){$("#popc").innerHTML=html+'<button class="btn go" id="ok">'+btn+"</button>"+(btn2?'<button class="btn" id="ok2" style="width:100%;margin-top:10px">'+btn2+"</button>":"");$("#pop").hidden=false;
+  $("#ok").onclick=()=>{$("#pop").hidden=true;fn()};if(btn2)$("#ok2").onclick=()=>{$("#pop").hidden=true;fn2()};$("#ok").focus()}
+/* ---------- mock contest ---------- */
+function pickWord(lens,used){const pool=ALLW.filter(x=>lens.includes(wOf(x)[0].length)&&!used.includes(wOf(x)[0]));return pool.length?pool[Math.random()*pool.length|0]:ALLW.filter(x=>lens.includes(wOf(x)[0].length))[0]}
+function contestStart(){stopAudio();bee={mode:"contest",r:0,k:0,used:[],champTries:0};popMsg('<div class="xl">🎤</div><h2>Mock contest</h2><p class="vi2">Thi thử theo thể lệ UKA Spelling Bee</p><p>Bảng '+st.beeDiv+(st.beeTimer?" · 30 giây mỗi từ":"")+'</p><p>Vòng 1 là khởi động, không bị loại. Từ vòng 2, sai là bị loại. Qua vòng 5 sẽ có <b>Championship Word</b>.</p><p><b>Nhớ:</b> đọc từ → đánh vần → đọc lại từ. Chỉ được đánh vần lại từ đầu, không được sửa chữ.</p>',"Ready! · Sẵn sàng!",contestWord);say("Welcome to the Spelling Bee! Are you ready?")}
+function contestWord(){const b=bee,champ=b.r>=ROUNDS.length,R=champ?{e:"Championship Word",v:"Từ vô địch",el:1,len:[8,9,10]}:ROUNDS[b.r];
+  const entry=pickWord(R.len,b.used),w=wOf(entry)[0];b.used.push(w);
+  askWord(entry,headHTML(R.e,R.v,champ?"🏆":(R.n>1?(b.k+1)+"/"+R.n:"Vòng "+(b.r+1)),Math.min(100,b.r/ROUNDS.length*100),w),false,(ok)=>{
+    if(champ){if(ok){st.beeBest="🏆 Vô địch";save();popMsg('<div class="xl">🏆</div><h2>Champion!</h2><p class="vi2">Cam đánh vần đúng Championship Word và trở thành <b>nhà vô địch</b>!</p>',"Back · Về Spelling Bee",beeHome);say("Congratulations! You are the champion!")}
+      else{b.champTries++;b.r=ROUNDS.length-1;b.k=0;popMsg('<div class="xl">🔁</div><h2>Back to the stage!</h2><p class="vi2">Theo thể lệ: sai Championship Word thì các bạn của vòng vừa rồi được <b>quay lại sân khấu</b> thi tiếp. Cam nhận một từ mới của Vòng 5.</p>',"Continue · Thi tiếp",contestWord)}return}
+    if(!ok&&R.el){const best=b.r>0?ROUNDS[b.r-1].v:"Vòng 1";const ranks=["Vòng 1","Vòng 2","Vòng 3","Vòng 4","Vòng 5"];if(!st.beeBest||(st.beeBest!=="🏆 Vô địch"&&ranks.indexOf(st.beeBest.split(" –")[0])<b.r-1))st.beeBest="Qua "+best;save();
+      popMsg('<div class="xl">👏</div><h2>Good try, Cam Cam!</h2><p class="vi2">Cam dừng ở <b>'+esc(R.v)+"</b>. Từ đúng là <b>"+esc(w)+'</b>.</p><p>Thể lệ: từ vòng 2, sai một từ là chia tay sân khấu. Luyện thêm rồi thi lại nhé!</p>',"🔁 Try again · Thi lại",contestStart,"Back · Về Spelling Bee",beeHome);say("Good try! Let's practise and try again.");return}
+    b.k++;if(b.k>=(R.n||1)){b.k=0;b.r++;
+      if(b.r<ROUNDS.length){popMsg('<div class="xl">✅</div><h2>'+esc(ROUNDS[b.r].e)+'</h2><p class="vi2">Cam vào <b>'+esc(ROUNDS[b.r].v)+"</b>!</p><p>Từ ở vòng này có "+ROUNDS[b.r].len.join(" hoặc ")+" chữ cái."+(ROUNDS[b.r].el?" Sai là bị loại, cố lên!":"")+"</p>","Go! · Bắt đầu",contestWord);say("Well done! "+ROUNDS[b.r].e.replace("–",""));return}
+      popMsg('<div class="xl">⭐</div><h2>Championship Word!</h2><p class="vi2">Cam là bạn duy nhất trả lời đúng! Đánh vần đúng thêm <b>một từ mới</b> để trở thành nhà vô địch.</p>',"Go! · Bắt đầu",contestWord);say("Now, the championship word!");return}
+    contestWord()})}
+$("#toBee").onclick=beeHome;
+home();
+}
+</script>
+</body>
+</html>
